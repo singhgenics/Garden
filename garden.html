@@ -1431,6 +1431,14 @@ bx(KX(0.90),KX(3.30),0.0,0.003,KZ(0.80),KZ(0.90),M.steel,G.kitchen,false);for(le
  bx(xa,xb,1.15,1.155,zr,z1,S({color:'#cfe3ea',roughness:0.1,transparent:true,opacity:0.18}),G.kitchen,false);
  [0.15,0.45,0.75].forEach(d=>cyl(0.02,0.02,0.2,xa+d,1.2,zr-0.03,S({color:'#f2f0e6',roughness:0.6}),G.kitchen,10,false));
  lbl('Chilled prep rail (K33): chopped garlic, ginger, capsicum and ready sauces',(xa+xb)/2,1.45,(zr+z1)/2,'');}
+// K34 hanging tool rail under the hood (north wall, 1.85-2.65 m, at 1.50 m): wok ladles, chuntas, spiders, tongs, tasting spoons on S-hooks
+{const xa=KX(1.85),xb=KX(2.65),z0=KZ(0);bx(xa,xb,1.49,1.51,z0+0.02,z0+0.05,M.ss,G.kitchen,false);
+ for(let i=0;i<6;i++){const x=xa+0.07+i*0.133;cyl(0.006,0.006,0.28,x,1.21,z0+0.065,M.ssDark,G.kitchen,6,false);cyl(0.045,0.04,0.015,x,1.19,z0+0.065,M.ss,G.kitchen,10,false);}}
+// K35 magnetic knife strip and K36 colour-coded board rack on the north face of the partition above K8 (partition face is KZ(2.70))
+{const z1=KZ(2.70)-0.10,xa=KX(2.30),xb=KX(2.90);bx(xa,xb,1.50,1.54,z1-0.04,z1,M.ssDark,G.kitchen,false);   // z1 = the visible north face of the 0.2 m partition wall (PZ-0.1); strip at 1.50 m: blades hang to about 1.25 m, above the K33 lids
+ for(let i=0;i<5;i++){const x=xa+0.06+i*0.12;bx(x-0.012,x+0.012,1.25,1.50,z1-0.03,z1-0.02,M.ss,G.kitchen,false);bx(x-0.02,x+0.02,1.40,1.50,z1-0.036,z1-0.03,M.black,G.kitchen,false);}
+ const rx=KX(3.17);bx(rx,rx+0.35,0.95,1.40,z1-0.015,z1,M.ssDark,G.kitchen,false);   // K36 board rack: six boards hang flat on hooks, 0.12 m deep
+ ['#b0432f','#2f6aa3','#3f8f55','#e3c98a','#f2f0e6','#8a6a3a'].forEach((c,i)=>bx(rx+0.02,rx+0.33,1.0,1.38,z1-0.015-0.019*(i+1),z1-0.015-0.019*i,S({color:c,roughness:0.7}),G.kitchen,false));}
 // ---- K6/K7 dual-zone upright moved back to the south wall (the passage partition is gone); bins beside it ----
 {const y=kzOld;function fridge(x0,x1,col){ssBox(x0,x1,0.06,1.95,y-0.8,y);bx(x0+0.02,x1-0.02,0.1,1.9,y-0.805,y-0.79,col,G.kitchen,false);bx((x0+x1)/2-0.01,(x0+x1)/2+0.01,0.1,1.9,y-0.81,y-0.8,M.black,G.kitchen,false);[[0.9,1.4]].forEach(([a,b])=>{bx(x0+0.06,x0+0.08,a,b,y-0.84,y-0.8,M.black,G.kitchen,false);bx(x1-0.08,x1-0.06,a,b,y-0.84,y-0.8,M.black,G.kitchen,false);});}
  fridge(KX(0.55),KX(1.15),M.ssDark);fridge(KX(1.15),KX(1.75),M.ss);   // chiller door left, freezer door right
