@@ -264,7 +264,7 @@ const M={
   pvcEdge:S({color:'#f4f6f4',roughness:0.5}),
   glow:S({color:'#ffd9a0',emissive:'#ffa040',emissiveIntensity:1.2}),globe:S({color:'#fff6e6',emissive:'#ffc888',emissiveIntensity:1.3,roughness:0.1}),
   filament:S({color:'#ff9a40',emissive:'#ff6a12',emissiveIntensity:1.7}),bulbGlass:S({color:'#e8963a',transparent:true,opacity:0.38,roughness:0.05,emissive:'#ffa040',emissiveIntensity:0.45,depthWrite:false}),
-  led:S({color:'#ffe0a8',emissive:'#ffb050',emissiveIntensity:2.4}),panelLight:S({color:'#c9b4b6',emissive:'#fff4e0',emissiveIntensity:1.1}),flame:S({color:'#6fb2ff',emissive:'#3f8cff',emissiveIntensity:1.6}),
+  led:S({color:'#ffe0a8',emissive:'#ffb050',emissiveIntensity:2.4}),panelLight:S({color:'#ffffff',emissive:'#fff4e0',emissiveIntensity:1.1}),flame:S({color:'#6fb2ff',emissive:'#3f8cff',emissiveIntensity:1.6}),
   wine:S({color:'#3b6b3a',roughness:0.2,transparent:true,opacity:0.9}),amberBottle:S({color:'#8a4a14',roughness:0.2,transparent:true,opacity:0.92}),clearBottle:S({color:'#cfe6e6',roughness:0.1,transparent:true,opacity:0.7}),
 };
 M.neonRed=new THREE.MeshBasicMaterial({map:neonTex(1024,400,[['bao down',200,0.5,'700 220px Yellowtail, cursive']],'#ffe2b8','#ffb060'),transparent:true,toneMapped:false,depthWrite:false});
@@ -332,7 +332,7 @@ function bougCluster(x,y,z,sz,r,whiteMix){const n=Math.round(16*sz);for(let i=0;
   for(let i=0;i<Math.round(24*sz);i++){const a=r()*6.283,d=r()*0.26*sz;(r()<whiteMix?BOUG.wht:BOUG.mag).push([x+Math.cos(a)*d,y+(r()-0.5)*0.2*sz+0.03,z+Math.sin(a)*d,0.7+r()*0.6]);}}
 function bougDrape(x,y,z,len,r,whiteMix){for(let t=0;t<len;t+=0.11)bougCluster(x+(r()-0.5)*0.12,y-t,z+(r()-0.5)*0.12,0.55*(1-t/len*0.5),r,whiteMix);}
 function bougFlush(parent){const mt=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),e=new THREE.Euler(),r=rng(311);
-  const mk=(list,geo,col,var_)=>{if(!list.length)return;const m=S({color:'#c9b4b6',roughness:0.75,side:THREE.DoubleSide});const im=new THREE.InstancedMesh(geo,m,list.length);const c=new THREE.Color();
+  const mk=(list,geo,col,var_)=>{if(!list.length)return;const m=S({color:'#ffffff',roughness:0.75,side:THREE.DoubleSide});const im=new THREE.InstancedMesh(geo,m,list.length);const c=new THREE.Color();
    list.forEach(([x,y,z,k],i)=>{e.set(r()*3,r()*3,r()*3);q.setFromEuler(e);sc.set(k,k*0.7,k);mt.compose(new THREE.Vector3(x,y,z),q,sc);im.setMatrixAt(i,mt);c.set(col).offsetHSL((r()-0.5)*var_,0,(r()-0.5)*0.12);im.setColorAt(i,c);});im.castShadow=false;parent.add(im);list.length=0;};
   mk(BOUG.leaf,new THREE.OctahedronGeometry(0.036,0),'#2f6a2c',0.04);mk(BOUG.mag,new THREE.OctahedronGeometry(0.028,0),'#d81b7a',0.05);mk(BOUG.wht,new THREE.OctahedronGeometry(0.027,0),'#f6efe6',0.0);}
 /* wicker orbs (reference, now without the ivy): open-weave rattan spheres glowing warm from a bulb inside, hung on thick jute rope; the old ivy wrapped over the top and trailing down.
@@ -352,7 +352,7 @@ function flushOrbs(){if(!ORBS.length)return;const wt=tex(256,256,(c,w,h)=>{c.cle
   });
   [om,cm,bm].forEach(m=>G.deco.add(m));EMI.push(['orbGlow',1.1]);
   const rope=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(ropeP),new THREE.LineBasicMaterial({color:'#8a6a40'}));G.deco.add(rope);
-  const leafG=new THREE.CircleGeometry(0.03,6);leafG.scale(1,1.3,1);const lm=new THREE.InstancedMesh(leafG,S({color:'#c9b4b6',roughness:0.7,side:THREE.DoubleSide}),ivy.length);const col=new THREE.Color();
+  const leafG=new THREE.CircleGeometry(0.03,6);leafG.scale(1,1.3,1);const lm=new THREE.InstancedMesh(leafG,S({color:'#ffffff',roughness:0.7,side:THREE.DoubleSide}),ivy.length);const col=new THREE.Color();
   ivy.forEach(([x,y,z],i)=>{e.set(r()*3,r()*3,r()*3);q.setFromEuler(e);sc.set(1,1,1);mt.compose(new THREE.Vector3(x,y,z),q,sc);lm.setMatrixAt(i,mt);col.set(['#2f6a26','#3c7d2e','#24581f'][i%3]);lm.setColorAt(i,col);});G.deco.add(lm);ORBS.length=0;}
 /* ======================= front: gate, main path, garden, approach path and landing (from the marked survey plan + site video) =======================
    The gate opens off the Cavelossim-Assolna road on the west. The main path (red oxide, grey kota edges) runs east from the gate to the veranda of the
@@ -531,7 +531,7 @@ bays.forEach(b=>{const a=V(b.a[0],hc(b.a[1])-0.2,b.a[1]),c=V(b.b[0],hc(b.b[1])-0
  // her hair of hanging flowers spreading the full 2.1 m width (extended from the site photo, face unchanged); below the counter the wall is the mural's matte black
  {const mz0=z0+0.07,mw=z1-mz0,mh=top-0.95;bx(HX-1.781,HX-1.78,0,top,z0,z1,S({color:'#141416',roughness:0.95}),G.walls,false);
   bx(HX-1.82,HX-1.75,0.0,top,z0,z0+0.07,M.timberDark,G.walls,false);bx(HX-1.825,HX-1.745,1.0,1.04,z0,z0+0.075,M.brass,G.walls,false);   // slim teak post where the mural wall meets the bottle-green gallery wall
-  const mm=S({color:'#c9b4b6',roughness:0.85});new THREE.TextureLoader().load('img/coffee-wall-mural-full.jpg',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=aniso;mm.map=t;mm.needsUpdate=true;dirty=true;});
+  const mm=S({color:'#ffffff',roughness:0.85});new THREE.TextureLoader().load('img/coffee-wall-mural-full.jpg',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=aniso;mm.map=t;mm.needsUpdate=true;dirty=true;});
   const mp=new THREE.Mesh(new THREE.PlaneGeometry(mw,mh),mm);mp.position.set(HX-1.783,0.95+mh/2,mz0+mw/2);mp.rotation.y=-Math.PI/2;G.walls.add(mp);}bx(HX-0.11,HX+0.11,0,0.1,z0,z1,M.navy,G.walls,false);
  [[0.35,0.18]].forEach(([z,rr])=>{cyl(rr*0.7,rr*0.6,0.06,HX-0.35,0,z,M.pot,G.walls,14);const pot=new THREE.Mesh(new THREE.SphereGeometry(rr,14,10),M.pot);pot.scale.y=0.9;pot.position.set(HX-0.35,rr*0.95,z);G.walls.add(pot);});}
 /* solid collision for the curtained edges (the entrance bay stays open) */
@@ -564,7 +564,7 @@ for(let x=0.7;x<15.5;x+=1.2){const ze=Math.min(zEnd(x),x>HX-0.2?5.48:99);const z
   g.lineWidth=12;g.beginPath();g.moveTo(10,h-6);g.quadraticCurveTo(w/2,-24,w-10,h-6);g.stroke();
   const r=rng(9);g.lineWidth=4;g.lineCap='round';for(let i=0;i<70;i++){const x=16+r()*(w/2-24),y=16+r()*(h-24),rr=5+r()*7;if(y+rr>ay(x)-8)continue;const a=r()*6.283;[x,w-x].forEach((xx,k)=>{g.beginPath();k?g.arc(xx,y,rr,Math.PI-a-4.2,Math.PI-a,false):g.arc(xx,y,rr,a,a+4.2);g.stroke();});}
   const my=ay(w/2);g.beginPath();g.moveTo(w/2-10,my);g.quadraticCurveTo(w/2,my+30,w/2+10,my);g.fill();g.beginPath();g.arc(w/2,my+30,6,0,7);g.fill();},1,1);
- const trim=t=>S({map:t,color:'#c9b4b6',alphaTest:0.5,side:THREE.DoubleSide,roughness:0.7});const valM=trim(valTex),jaliM=trim(jaliTex);
+ const trim=t=>S({map:t,color:'#ffffff',alphaTest:0.5,side:THREE.DoubleSide,roughness:0.7});const valM=trim(valTex),jaliM=trim(jaliTex);
  // eave valance: one sloped quad per roof edge, hung from the roof slab
  roofPoly.forEach((p,i)=>{const q=roofPoly[(i+1)%roofPoly.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]),hv=0.3,ya=hc(p[1])+0.12,yb=hc(q[1])+0.12;
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([p[0],ya,p[1],q[0],yb,q[1],p[0],ya-hv,p[1],q[0],yb-hv,q[1]],3));
@@ -1150,7 +1150,7 @@ solids.push([[HX-1.9,2.3],[HX-1.9,5.2]],[[HX-0.65,0.3],[HX-0.65,5.2]]);
    const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,0.035,6,false),bark);m.castShadow=true;G.hall.add(m);
    const bp=[pts[24],V(px+Math.cos(k)*0.6,2.1+r()*0.1,pz+Math.sin(k)*0.6),V(px+Math.cos(k)*0.95,2.3,pz+Math.sin(k)*0.95)];const br=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bp),12,0.03,5,false),bark);G.hall.add(br);}
   const L=[];for(let i=0;i<7000;i++){const a=r()*6.283,u=Math.sqrt(r()),rad=1.5*u,yy=2.1+r()*(top-2.12-2.1)*(1-u*u*0.5)+(1-u)*0.12;L.push([px+Math.cos(a)*rad,Math.min(top-0.08,yy),pz+Math.sin(a)*rad]);}
-  const lm=new THREE.InstancedMesh(new THREE.PlaneGeometry(0.06,0.032),S({color:'#c9b4b6',roughness:0.7,side:THREE.DoubleSide}),L.length);const col=new THREE.Color();
+  const lm=new THREE.InstancedMesh(new THREE.PlaneGeometry(0.06,0.032),S({color:'#ffffff',roughness:0.7,side:THREE.DoubleSide}),L.length);const col=new THREE.Color();
   L.forEach(([x,y,z],i)=>{e.set(r()*3,r()*3,r()*3);q.setFromEuler(e);mt0(x,y,z,i);});function mt0(x,y,z,i){sc.set(1,1,1);O.compose(new THREE.Vector3(x,y,z),q,sc);lm.setMatrixAt(i,O);col.set(['#1f4a1c','#2a5a24','#183e16','#33662b'][i%4]);lm.setColorAt(i,col);}
   lm.castShadow=true;G.hall.add(lm);
   // warm fairy lights woven through and around the leaves: ~520 tiny bulbs, mostly on the outer shell and underside of the canopy, plus a few strands wound up the trunk (one instanced mesh)
@@ -1178,21 +1178,21 @@ function chair(x,z,ang,seat){const g=new THREE.Group();
    (30, 34 and 26 cm across) and never wider than the table less 30 cm of clear tabletop at each end; the shade bottom hangs 79 cm above the tabletop (0.788 m), 1.58 m above the floor, at every table whatever the soffit does (rope length changes, not the height) */
 const ORB_BOT=1.58;
 function pendant(x,z,r){const top=hc(z)-0.15;ivyOrb(x,ORB_BOT+r*0.95,z,r,top,0.16);}
-// burgundy tablecloths on every table: heavy woven cotton-linen with a tone-on-tone damask, 25 cm drop on all sides and a stitched hem
-const clothTex=tex(512,512,(g,w)=>{g.fillStyle='#5c1322';g.fillRect(0,0,w,w);const r=rng(61);
-  for(let y=0;y<w;y+=2){g.fillStyle=`rgba(${r()<.5?'120,30,48':'40,6,14'},${0.18+r()*0.12})`;g.fillRect(0,y,w,1);}
-  for(let x=0;x<w;x+=2){g.fillStyle=`rgba(${r()<.5?'110,26,42':'36,5,12'},${0.1+r()*0.08})`;g.fillRect(x,0,1,w);}
-  g.strokeStyle='rgba(140,40,60,.35)';g.lineWidth=3;[[w/4,w/4],[3*w/4,3*w/4],[3*w/4,w/4],[w/4,3*w/4]].forEach(([cx,cy],k)=>{g.save();g.translate(cx,cy);g.rotate(k<2?0:Math.PI/4);
+// mustard tablecloths on every table: heavy woven cotton-linen with a tone-on-tone damask, 25 cm drop on all sides and a stitched hem
+const clothTex=tex(512,512,(g,w)=>{g.fillStyle='#b07d14';g.fillRect(0,0,w,w);const r=rng(61);
+  for(let y=0;y<w;y+=2){g.fillStyle=`rgba(${r()<.5?'225,170,60':'120,80,10'},${0.18+r()*0.12})`;g.fillRect(0,y,w,1);}
+  for(let x=0;x<w;x+=2){g.fillStyle=`rgba(${r()<.5?'215,160,50':'110,72,8'},${0.1+r()*0.08})`;g.fillRect(x,0,1,w);}
+  g.strokeStyle='rgba(240,200,110,.35)';g.lineWidth=3;[[w/4,w/4],[3*w/4,3*w/4],[3*w/4,w/4],[w/4,3*w/4]].forEach(([cx,cy],k)=>{g.save();g.translate(cx,cy);g.rotate(k<2?0:Math.PI/4);
     for(let a=0;a<8;a++){g.rotate(Math.PI/4);g.beginPath();g.moveTo(0,8);g.bezierCurveTo(26,30,10,62,0,74);g.bezierCurveTo(-10,62,-26,30,0,8);g.stroke();}
     g.beginPath();g.arc(0,0,12,0,7);g.stroke();g.restore();});},2,2);
-M.burgCloth=S({map:clothTex,roughness:0.88,color:'#c9b4b6'});M.burgHem=S({color:'#3e0a16',roughness:0.85});
+M.burgCloth=S({map:clothTex,roughness:0.88,color:'#ffffff'});M.burgHem=S({color:'#7a5408',roughness:0.85});
 function tableCloth(x,z,l,w){const o=0.04,dr=0.25,yt=0.788,hx=l/2+o,hz=w/2+o,t=0.006;
   bx(x-hx,x+hx,0.78,yt,z-hz,z+hz,M.burgCloth,G.hall,false);
   bx(x-hx-t,x+hx+t,yt-dr,yt,z-hz-t,z-hz,M.burgCloth,G.hall,false);bx(x-hx-t,x+hx+t,yt-dr,yt,z+hz,z+hz+t,M.burgCloth,G.hall,false);
   bx(x-hx-t,x-hx,yt-dr,yt,z-hz,z+hz,M.burgCloth,G.hall,false);bx(x+hx,x+hx+t,yt-dr,yt,z-hz,z+hz,M.burgCloth,G.hall,false);
   const h0=yt-dr,h1=h0+0.02,u=t*1.6;bx(x-hx-u,x+hx+u,h0,h1,z-hz-u,z-hz,M.burgHem,G.hall,false);bx(x-hx-u,x+hx+u,h0,h1,z+hz,z+hz+u,M.burgHem,G.hall,false);bx(x-hx-u,x-hx,h0,h1,z-hz,z+hz,M.burgHem,G.hall,false);bx(x+hx,x+hx+u,h0,h1,z-hz,z+hz,M.burgHem,G.hall,false);}
 TABLES.forEach(([x,z,kind,ori],i)=>{
- if(kind===2){   // couple table: 0.70 x 0.70 teak top, burgundy cloth, two chairs facing each other, one wicker orb overhead, a candle, a mini steamer and two blue-and-white pots
+ if(kind===2){   // couple table: 0.70 x 0.70 teak top, mustard cloth, two chairs facing each other, one wicker orb overhead, a candle, a mini steamer and two blue-and-white pots
   bx(x-0.35,x+0.35,0.72,0.78,z-0.35,z+0.35,M.timber,G.hall);[[-0.28,-0.28],[0.28,-0.28],[-0.28,0.28],[0.28,0.28]].forEach(p=>bx(x+p[0]-0.035,x+p[0]+0.035,0,0.72,z+p[1]-0.035,z+p[1]+0.035,M.timberDark,G.hall));
   tableCloth(x,z,0.7,0.7);cyl(0.04,0.04,0.1,x,0.79,z,M.flameGlass,G.hall,12,false);cyl(0.045,0.045,0.012,x,0.89,z,M.brass,G.hall,12,false);sph(0.014,x,0.84,z,M.filament,G.hall);
   M.bamboo=M.bamboo||S({color:'#c9a46a',roughness:0.8});cyl(0.085,0.085,0.055,x-0.13,0.79,z+0.1,M.bamboo,G.hall,14,false);[[0.12,-0.12],[0.19,-0.12]].forEach(([dx,dz])=>cyl(0.024,0.02,0.04,x+dx,0.79,z+dz,M.white,G.hall,10,false));
@@ -1353,7 +1353,7 @@ lbl('Tower AC',0.55,2.0,4.2,'k');lbl('Tower AC',6.2,2.0,8.6,'k');
   bx(2.0,12.6,hc(0.55)-0.15,hc(0.55)-0.11,0.5,0.54,M.blackMetal,g,false);
   for(let k=0;k<9;k++){const x=2.6+k*1.1,y0=hc(0.55)-0.15;cyl(0.01,0.01,0.1,x,y0-0.1,0.52,M.blackMetal,g,6,false);const can=new THREE.Group();cyl(0.032,0.036,0.13,0,-0.065,0,M.blackMetal,can,10,false);sph(0.026,0,-0.135,0,M.led,can);can.position.set(x,y0-0.1,0.52);can.rotation.x=0.8;g.add(can);}}
 // build the instanced greenery
- const mkInst=(list,geo,f)=>{f=f||1;const im=new THREE.InstancedMesh(geo,S({color:'#c9b4b6',roughness:0.85}),list.length);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3();list.forEach((o,i)=>{q.setFromEuler(new THREE.Euler(r()*3,r()*3,r()*3));sc.set(o[3]*f,o[3]*f*(0.7+r()*0.5),o[3]*f);m.compose(new THREE.Vector3(o[0],o[1],o[2]),q,sc);im.setMatrixAt(i,m);im.setColorAt(i,new THREE.Color(o[4]));});im.castShadow=false;g.add(im);return im;};
+ const mkInst=(list,geo,f)=>{f=f||1;const im=new THREE.InstancedMesh(geo,S({color:'#ffffff',roughness:0.85}),list.length);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3();list.forEach((o,i)=>{q.setFromEuler(new THREE.Euler(r()*3,r()*3,r()*3));sc.set(o[3]*f,o[3]*f*(0.7+r()*0.5),o[3]*f);m.compose(new THREE.Vector3(o[0],o[1],o[2]),q,sc);im.setMatrixAt(i,m);im.setColorAt(i,new THREE.Color(o[4]));});im.castShadow=false;g.add(im);return im;};
  mkInst(leafList,new THREE.SphereGeometry(0.045,6,5),0.62);mkInst(hedgeList,new THREE.SphereGeometry(0.15,8,6),0.7);mkInst(flowerList,new THREE.SphereGeometry(0.04,6,5),0.65);
  
 }
