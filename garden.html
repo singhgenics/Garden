@@ -247,7 +247,7 @@ function posterTex(t,bg,fg,style,seed){return tex(256,320,(g,w,h)=>{const r=rng(
 /* ======================= materials ======================= */
 const S=o=>new THREE.MeshStandardMaterial(o);
 const M={
-  plaster:S({color:'#0d241b',roughness:0.9}),plasterWarm:S({color:'#e0c9a4',roughness:0.95}),ochre:S({color:'#c98a4a',roughness:0.95}),sageWall:S({color:'#8d9a6c',roughness:0.9}),
+  plaster:S({color:'#0d241b',roughness:0.9}),duckPlume:S({color:'#010c11',roughness:0.9}),   /* Asian Paints Duck Plume-N 9750 = #325142 on the wall; the albedo is set darker (#010c11) so it RENDERS as that colour under this scene's strong warm lights (calibrated 2026-12-02) */plasterWarm:S({color:'#e0c9a4',roughness:0.95}),ochre:S({color:'#c98a4a',roughness:0.95}),sageWall:S({color:'#8d9a6c',roughness:0.9}),
   brick:S({map:brickTex,roughness:0.95}),planks:S({map:plankTex,roughness:0.8}),timber:S({map:timberTex,roughness:0.65}),timberDark:S({map:darkWoodTex,roughness:0.7}),
   fluted:S({map:flutedTex,roughness:0.5}),marble:S({map:marbleTex,roughness:0.18}),
   terra:S({map:terraTex,roughness:0.75}),checker:S({map:(()=>{const t=darkCheckerTex.clone();t.needsUpdate=true;t.repeat.set(1/1.2,1/1.2);return t;})(),roughness:0.35}),quarry:S({map:quarryTex,roughness:0.6}),sage:S({map:sageTex,roughness:0.2}),whiteTile:S({map:whiteTileTex,roughness:0.28}),mosaic:S({map:mosaicTex,roughness:0.35}),conc:S({map:concTex,roughness:0.95}),
@@ -264,7 +264,7 @@ const M={
   pvcEdge:S({color:'#f4f6f4',roughness:0.5}),
   glow:S({color:'#ffd9a0',emissive:'#ffa040',emissiveIntensity:1.2}),globe:S({color:'#fff6e6',emissive:'#ffc888',emissiveIntensity:1.3,roughness:0.1}),
   filament:S({color:'#ff9a40',emissive:'#ff6a12',emissiveIntensity:1.7}),bulbGlass:S({color:'#e8963a',transparent:true,opacity:0.38,roughness:0.05,emissive:'#ffa040',emissiveIntensity:0.45,depthWrite:false}),
-  led:S({color:'#ffe0a8',emissive:'#ffb050',emissiveIntensity:2.4}),panelLight:S({color:'#ffffff',emissive:'#fff4e0',emissiveIntensity:1.1}),flame:S({color:'#6fb2ff',emissive:'#3f8cff',emissiveIntensity:1.6}),
+  led:S({color:'#ffe0a8',emissive:'#ffb050',emissiveIntensity:2.4}),panelLight:S({color:'#c9b4b6',emissive:'#fff4e0',emissiveIntensity:1.1}),flame:S({color:'#6fb2ff',emissive:'#3f8cff',emissiveIntensity:1.6}),
   wine:S({color:'#3b6b3a',roughness:0.2,transparent:true,opacity:0.9}),amberBottle:S({color:'#8a4a14',roughness:0.2,transparent:true,opacity:0.92}),clearBottle:S({color:'#cfe6e6',roughness:0.1,transparent:true,opacity:0.7}),
 };
 M.neonRed=new THREE.MeshBasicMaterial({map:neonTex(1024,400,[['bao down',200,0.5,'700 220px Yellowtail, cursive']],'#ffe2b8','#ffb060'),transparent:true,toneMapped:false,depthWrite:false});
@@ -332,7 +332,7 @@ function bougCluster(x,y,z,sz,r,whiteMix){const n=Math.round(16*sz);for(let i=0;
   for(let i=0;i<Math.round(24*sz);i++){const a=r()*6.283,d=r()*0.26*sz;(r()<whiteMix?BOUG.wht:BOUG.mag).push([x+Math.cos(a)*d,y+(r()-0.5)*0.2*sz+0.03,z+Math.sin(a)*d,0.7+r()*0.6]);}}
 function bougDrape(x,y,z,len,r,whiteMix){for(let t=0;t<len;t+=0.11)bougCluster(x+(r()-0.5)*0.12,y-t,z+(r()-0.5)*0.12,0.55*(1-t/len*0.5),r,whiteMix);}
 function bougFlush(parent){const mt=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),e=new THREE.Euler(),r=rng(311);
-  const mk=(list,geo,col,var_)=>{if(!list.length)return;const m=S({color:'#ffffff',roughness:0.75,side:THREE.DoubleSide});const im=new THREE.InstancedMesh(geo,m,list.length);const c=new THREE.Color();
+  const mk=(list,geo,col,var_)=>{if(!list.length)return;const m=S({color:'#c9b4b6',roughness:0.75,side:THREE.DoubleSide});const im=new THREE.InstancedMesh(geo,m,list.length);const c=new THREE.Color();
    list.forEach(([x,y,z,k],i)=>{e.set(r()*3,r()*3,r()*3);q.setFromEuler(e);sc.set(k,k*0.7,k);mt.compose(new THREE.Vector3(x,y,z),q,sc);im.setMatrixAt(i,mt);c.set(col).offsetHSL((r()-0.5)*var_,0,(r()-0.5)*0.12);im.setColorAt(i,c);});im.castShadow=false;parent.add(im);list.length=0;};
   mk(BOUG.leaf,new THREE.OctahedronGeometry(0.036,0),'#2f6a2c',0.04);mk(BOUG.mag,new THREE.OctahedronGeometry(0.028,0),'#d81b7a',0.05);mk(BOUG.wht,new THREE.OctahedronGeometry(0.027,0),'#f6efe6',0.0);}
 /* wicker orbs (reference, now without the ivy): open-weave rattan spheres glowing warm from a bulb inside, hung on thick jute rope; the old ivy wrapped over the top and trailing down.
@@ -352,7 +352,7 @@ function flushOrbs(){if(!ORBS.length)return;const wt=tex(256,256,(c,w,h)=>{c.cle
   });
   [om,cm,bm].forEach(m=>G.deco.add(m));EMI.push(['orbGlow',1.1]);
   const rope=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(ropeP),new THREE.LineBasicMaterial({color:'#8a6a40'}));G.deco.add(rope);
-  const leafG=new THREE.CircleGeometry(0.03,6);leafG.scale(1,1.3,1);const lm=new THREE.InstancedMesh(leafG,S({color:'#ffffff',roughness:0.7,side:THREE.DoubleSide}),ivy.length);const col=new THREE.Color();
+  const leafG=new THREE.CircleGeometry(0.03,6);leafG.scale(1,1.3,1);const lm=new THREE.InstancedMesh(leafG,S({color:'#c9b4b6',roughness:0.7,side:THREE.DoubleSide}),ivy.length);const col=new THREE.Color();
   ivy.forEach(([x,y,z],i)=>{e.set(r()*3,r()*3,r()*3);q.setFromEuler(e);sc.set(1,1,1);mt.compose(new THREE.Vector3(x,y,z),q,sc);lm.setMatrixAt(i,mt);col.set(['#2f6a26','#3c7d2e','#24581f'][i%3]);lm.setColorAt(i,col);});G.deco.add(lm);ORBS.length=0;}
 /* ======================= front: gate, main path, garden, approach path and landing (from the marked survey plan + site video) =======================
    The gate opens off the Cavelossim-Assolna road on the west. The main path (red oxide, grey kota edges) runs east from the gate to the veranda of the
@@ -487,7 +487,7 @@ slab([[SX0,BY1],[BX1,BY1],[BX1,SY1],[SX0,SY1]],0.15,M.conc,-0.15,G.floors,M.conc
 {const m=M.mosaic;m.map.repeat.set(1/0.6,1/0.6);}
 
 /* ======================= hall: north wall (the decor wall), columns, beams, roof ======================= */
-wall(A[0],0,HX+T/2,0,[],hc(0),M.plaster,G.walls);
+wall(A[0],0,HX+T/2,0,[],hc(0),M.duckPlume,G.walls);   // Asian Paints Duck Plume-N 9750 (#325142)
 /* open edges: columns + ring beam + PVC curtain bays. The entrance is centred on the 9.20 m south edge. */
 const ENT_MID=EM,ENT_W=2.47;                       // entrance centred on the landing, at the west part of the 9.20 m edge
 const edges=[[B,C,[0,2.74,5.48]],[C,D,[15.67,ENT_MID+ENT_W/2,ENT_MID-ENT_W/2,6.46]],[D,Hh,[5.48,8.2,10.93]],[Hh,Gp,[6.46,3.48]],[Gp,Fp,[0,1]],[Fp,A,[7.76,3.9,0]]];
@@ -531,7 +531,7 @@ bays.forEach(b=>{const a=V(b.a[0],hc(b.a[1])-0.2,b.a[1]),c=V(b.b[0],hc(b.b[1])-0
  // her hair of hanging flowers spreading the full 2.1 m width (extended from the site photo, face unchanged); below the counter the wall is the mural's matte black
  {const mz0=z0+0.07,mw=z1-mz0,mh=top-0.95;bx(HX-1.781,HX-1.78,0,top,z0,z1,S({color:'#141416',roughness:0.95}),G.walls,false);
   bx(HX-1.82,HX-1.75,0.0,top,z0,z0+0.07,M.timberDark,G.walls,false);bx(HX-1.825,HX-1.745,1.0,1.04,z0,z0+0.075,M.brass,G.walls,false);   // slim teak post where the mural wall meets the bottle-green gallery wall
-  const mm=S({color:'#ffffff',roughness:0.85});new THREE.TextureLoader().load('img/coffee-wall-mural-full.jpg',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=aniso;mm.map=t;mm.needsUpdate=true;dirty=true;});
+  const mm=S({color:'#c9b4b6',roughness:0.85});new THREE.TextureLoader().load('img/coffee-wall-mural-full.jpg',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=aniso;mm.map=t;mm.needsUpdate=true;dirty=true;});
   const mp=new THREE.Mesh(new THREE.PlaneGeometry(mw,mh),mm);mp.position.set(HX-1.783,0.95+mh/2,mz0+mw/2);mp.rotation.y=-Math.PI/2;G.walls.add(mp);}bx(HX-0.11,HX+0.11,0,0.1,z0,z1,M.navy,G.walls,false);
  [[0.35,0.18]].forEach(([z,rr])=>{cyl(rr*0.7,rr*0.6,0.06,HX-0.35,0,z,M.pot,G.walls,14);const pot=new THREE.Mesh(new THREE.SphereGeometry(rr,14,10),M.pot);pot.scale.y=0.9;pot.position.set(HX-0.35,rr*0.95,z);G.walls.add(pot);});}
 /* solid collision for the curtained edges (the entrance bay stays open) */
@@ -564,7 +564,7 @@ for(let x=0.7;x<15.5;x+=1.2){const ze=Math.min(zEnd(x),x>HX-0.2?5.48:99);const z
   g.lineWidth=12;g.beginPath();g.moveTo(10,h-6);g.quadraticCurveTo(w/2,-24,w-10,h-6);g.stroke();
   const r=rng(9);g.lineWidth=4;g.lineCap='round';for(let i=0;i<70;i++){const x=16+r()*(w/2-24),y=16+r()*(h-24),rr=5+r()*7;if(y+rr>ay(x)-8)continue;const a=r()*6.283;[x,w-x].forEach((xx,k)=>{g.beginPath();k?g.arc(xx,y,rr,Math.PI-a-4.2,Math.PI-a,false):g.arc(xx,y,rr,a,a+4.2);g.stroke();});}
   const my=ay(w/2);g.beginPath();g.moveTo(w/2-10,my);g.quadraticCurveTo(w/2,my+30,w/2+10,my);g.fill();g.beginPath();g.arc(w/2,my+30,6,0,7);g.fill();},1,1);
- const trim=t=>S({map:t,color:'#ffffff',alphaTest:0.5,side:THREE.DoubleSide,roughness:0.7});const valM=trim(valTex),jaliM=trim(jaliTex);
+ const trim=t=>S({map:t,color:'#c9b4b6',alphaTest:0.5,side:THREE.DoubleSide,roughness:0.7});const valM=trim(valTex),jaliM=trim(jaliTex);
  // eave valance: one sloped quad per roof edge, hung from the roof slab
  roofPoly.forEach((p,i)=>{const q=roofPoly[(i+1)%roofPoly.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]),hv=0.3,ya=hc(p[1])+0.12,yb=hc(q[1])+0.12;
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([p[0],ya,p[1],q[0],yb,q[1],p[0],ya-hv,p[1],q[0],yb-hv,q[1]],3));
@@ -680,13 +680,15 @@ function cageLantern(x,y){const g=new THREE.Group();const arm=[];for(let i=0;i<=
 // the existing hand-painted tile dado (0.95 m, blue and yellow on white) along the wall, with a white cap, as on site
 // bays alternate the two tiles on site: brown-on-cream damask and the blue / yellow / sage patchwork
 const PIL=[1.4,3.45,7.3,10.0,13.75];
-// the old tile dado is covered with glossy warm terracotta-chocolate tile in a vertical stacked pattern (long narrow tiles, straight-set, cream grout), up to 0.90 m,
+// the old tile dado is covered with deep walnut-mahogany fluted wood-look panels (black grooves), up to 0.90 m,
 // with a slim brass rail between it and the bottle green above; it stops at the white pilaster plinths
-{const tt=tex(512,256,(g,w,h)=>{const r=rng(71),cw=w/16,ch=h/2;g.fillStyle='#efe5d2';g.fillRect(0,0,w,h);   // cream grout
-  for(let i=0;i<16;i++)for(let j=0;j<2;j++){const x=i*cw,y=j*ch,base=shade('#5f2d1c',0.88+r()*0.24);const gr=g.createLinearGradient(x,y,x+cw,y+ch);gr.addColorStop(0,base);gr.addColorStop(0.5,shade('#723a24',0.9+r()*0.22));gr.addColorStop(1,base);g.fillStyle=gr;g.fillRect(x+2,y+2,cw-4,ch-4);
-   g.fillStyle='rgba(255,235,215,'+(0.06+r()*0.1)+')';g.fillRect(x+3,y+4+r()*ch*0.5,cw*0.25,ch*0.3);}},1,1);
- [0.1,...PIL,15.2].forEach((x,i,a)=>{if(i===a.length-1)return;const x0=x+(i?0.2:0),x1=a[i+1]-(i<a.length-2?0.2:0);const t=tt.clone();t.needsUpdate=true;t.repeat.set((x1-x0)/1.04,0.9/0.42);
-  bx(x0,x1,0,0.9,zi,zi+0.03,S({map:t,roughness:0.12,metalness:0.05}),DW,false);});
+{const tt=tex(512,512,(g,w,h)=>{const r=rng(71),n=26,cw=w/n;   // 26 flutes per 1.04 m (4 cm each): deep walnut-mahogany WPC fluted panel with black grooves, seamless vertically
+  g.fillStyle='#0e0907';g.fillRect(0,0,w,h);
+  for(let i=0;i<n;i++){const x=i*cw,gw=cw*0.2,base=shade('#4f1f0f',0.88+r()*0.24);g.fillStyle=base;g.fillRect(x+gw,0,cw-gw,h);
+   for(let k=0;k<6;k++){const gx=x+gw+1+r()*(cw-gw-2),amp=0.4+r()*1.2,ph=r()*6.28,f=1+Math.floor(r()*3);g.strokeStyle=r()<.55?'rgba(25,8,3,'+(0.18+r()*0.2)+')':'rgba(190,100,55,'+(0.1+r()*0.14)+')';g.lineWidth=0.7+r()*1.1;g.beginPath();for(let y=0;y<=h;y+=8){const xx=gx+Math.sin(y/h*6.283*f+ph)*amp;if(y===0)g.moveTo(xx,y);else g.lineTo(xx,y);}g.stroke();}
+   g.fillStyle='rgba(210,120,70,.16)';g.fillRect(x+gw,0,1.5,h);}},1,1);
+ [0.1,...PIL,15.2].forEach((x,i,a)=>{if(i===a.length-1)return;const x0=x+(i?0.2:0),x1=a[i+1]-(i<a.length-2?0.2:0);const t=tt.clone();t.needsUpdate=true;t.repeat.set((x1-x0)/1.04,0.9/1.04);
+  bx(x0,x1,0,0.9,zi,zi+0.03,S({map:t,roughness:0.55,metalness:0}),DW,false);});
  bx(0.1,15.2,0.9,0.94,zi,zi+0.06,M.brass,DW,false);}
 // white fluted pilasters on plinth blocks, dividing the wall into bays (kept as on site), with stepped capitals under the ceiling
 {const fl=flutedWhiteTex.clone();fl.needsUpdate=true;fl.repeat.set(1,1);const fm=S({map:fl,roughness:0.6});const top=hc(0.2)-0.02;
@@ -1148,7 +1150,7 @@ solids.push([[HX-1.9,2.3],[HX-1.9,5.2]],[[HX-0.65,0.3],[HX-0.65,5.2]]);
    const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,0.035,6,false),bark);m.castShadow=true;G.hall.add(m);
    const bp=[pts[24],V(px+Math.cos(k)*0.6,2.1+r()*0.1,pz+Math.sin(k)*0.6),V(px+Math.cos(k)*0.95,2.3,pz+Math.sin(k)*0.95)];const br=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bp),12,0.03,5,false),bark);G.hall.add(br);}
   const L=[];for(let i=0;i<7000;i++){const a=r()*6.283,u=Math.sqrt(r()),rad=1.5*u,yy=2.1+r()*(top-2.12-2.1)*(1-u*u*0.5)+(1-u)*0.12;L.push([px+Math.cos(a)*rad,Math.min(top-0.08,yy),pz+Math.sin(a)*rad]);}
-  const lm=new THREE.InstancedMesh(new THREE.PlaneGeometry(0.06,0.032),S({color:'#ffffff',roughness:0.7,side:THREE.DoubleSide}),L.length);const col=new THREE.Color();
+  const lm=new THREE.InstancedMesh(new THREE.PlaneGeometry(0.06,0.032),S({color:'#c9b4b6',roughness:0.7,side:THREE.DoubleSide}),L.length);const col=new THREE.Color();
   L.forEach(([x,y,z],i)=>{e.set(r()*3,r()*3,r()*3);q.setFromEuler(e);mt0(x,y,z,i);});function mt0(x,y,z,i){sc.set(1,1,1);O.compose(new THREE.Vector3(x,y,z),q,sc);lm.setMatrixAt(i,O);col.set(['#1f4a1c','#2a5a24','#183e16','#33662b'][i%4]);lm.setColorAt(i,col);}
   lm.castShadow=true;G.hall.add(lm);
   // warm fairy lights woven through and around the leaves: ~520 tiny bulbs, mostly on the outer shell and underside of the canopy, plus a few strands wound up the trunk (one instanced mesh)
@@ -1351,7 +1353,7 @@ lbl('Tower AC',0.55,2.0,4.2,'k');lbl('Tower AC',6.2,2.0,8.6,'k');
   bx(2.0,12.6,hc(0.55)-0.15,hc(0.55)-0.11,0.5,0.54,M.blackMetal,g,false);
   for(let k=0;k<9;k++){const x=2.6+k*1.1,y0=hc(0.55)-0.15;cyl(0.01,0.01,0.1,x,y0-0.1,0.52,M.blackMetal,g,6,false);const can=new THREE.Group();cyl(0.032,0.036,0.13,0,-0.065,0,M.blackMetal,can,10,false);sph(0.026,0,-0.135,0,M.led,can);can.position.set(x,y0-0.1,0.52);can.rotation.x=0.8;g.add(can);}}
 // build the instanced greenery
- const mkInst=(list,geo,f)=>{f=f||1;const im=new THREE.InstancedMesh(geo,S({color:'#ffffff',roughness:0.85}),list.length);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3();list.forEach((o,i)=>{q.setFromEuler(new THREE.Euler(r()*3,r()*3,r()*3));sc.set(o[3]*f,o[3]*f*(0.7+r()*0.5),o[3]*f);m.compose(new THREE.Vector3(o[0],o[1],o[2]),q,sc);im.setMatrixAt(i,m);im.setColorAt(i,new THREE.Color(o[4]));});im.castShadow=false;g.add(im);return im;};
+ const mkInst=(list,geo,f)=>{f=f||1;const im=new THREE.InstancedMesh(geo,S({color:'#c9b4b6',roughness:0.85}),list.length);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3();list.forEach((o,i)=>{q.setFromEuler(new THREE.Euler(r()*3,r()*3,r()*3));sc.set(o[3]*f,o[3]*f*(0.7+r()*0.5),o[3]*f);m.compose(new THREE.Vector3(o[0],o[1],o[2]),q,sc);im.setMatrixAt(i,m);im.setColorAt(i,new THREE.Color(o[4]));});im.castShadow=false;g.add(im);return im;};
  mkInst(leafList,new THREE.SphereGeometry(0.045,6,5),0.62);mkInst(hedgeList,new THREE.SphereGeometry(0.15,8,6),0.7);mkInst(flowerList,new THREE.SphereGeometry(0.04,6,5),0.65);
  
 }
@@ -1753,8 +1755,8 @@ const VIEWS={
  plan:{p:[11,36,5.6],t:[11,0,5.55],card:'plan',roof:false,fov:46},
 };
 const CARDS={
- overview:['Overview','Konso Garden','A 40-cover pub in the open hall of an old Portuguese house, with its kitchen block beside it. Everything is on the plan dimensions.',['5 square tables for 4 + 2 family tables for 6 = 32 covers; 4 couple tables (two-tops) add 8 more = 40','Gallery wall washed by warm adjustable spots; acoustic felt in the ceiling coffers','Bar at the counter zone, east end of the hall','Decor wall along the solid 15.67 m north wall','Centrepiece ficus tree around the middle pillar','Potted areca palms, fiddle-leaf figs, snake plants and round bushes along the open edges and corners, kept clear of the tables, the entrance path and the bar','Entrance on the 9.20 m open edge, facing the landing','Blue round pillars on white pedestals and an 80 cm balustrade (navy balusters), as on site','Blue-grey granite floor; the north wall tiles covered with glossy terracotta-chocolate stacked tile (cream grout) under the bottle green','Blue-and-white porcelain in the pillars\' cobalt: ginger jars on the wall shelves and plates on the gallery wall','One 65 in TV, on the diagonal of the north-west corner','Front: arched gate on the road (1.70 m), main path east to the residence, 5 × 5 m garden beside it, 1.20 m approach path north to a 5 × 5 m landing','Every open side closes with roll-down clear PVC','Quiet flush-mount ceiling fans (blades about 24 cm below the ceiling) in the coffers, plus two tower ACs']],
- decor:['Decor wall','The solid north wall, 15.67 m','Covered end to end: the old tile dado is covered with glossy warm terracotta-chocolate vertical stacked tile with cream grout (0.90 m, two-tone with the bottle green above, brass rail between; 1.28 m of wall above it to a 2.18 m ceiling), white fluted pilasters kept, emerald paint above with brass globe sconces, a dense vintage-sign gallery: weathered enamel banner signs (DIM SUM, NOODLES, CHOWMEIN) across the top of each bay, tall TEA signs, round LAGER and BEER signs, slim walnut-framed bold red, yellow and cream graphic posters, bell-shaded brass wall lamps, wall clocks and a few small prints, with a large oil still life of a Chinese bowl beside a steel thali as the statement piece under a brass picture light, and an exposed-brick bay with black wire-grid panels (green LED glow, vintage tin signs), caged lanterns and a menu board.',['Vintage-sign gallery wall: enamel banner signs, tall and round signs, bold graphic posters in slim walnut frames, bell-shaded brass lamps, clocks, and the bowl-and-thali oil under a picture light','One screen only: the 65 in TV across the north-west corner','Warm 2700 K sconces; ivy-wrapped wicker orb pendants in pairs over every table']],
+ overview:['Overview','Konso Garden','A 40-cover pub in the open hall of an old Portuguese house, with its kitchen block beside it. Everything is on the plan dimensions.',['5 square tables for 4 + 2 family tables for 6 = 32 covers; 4 couple tables (two-tops) add 8 more = 40','Gallery wall washed by warm adjustable spots; acoustic felt in the ceiling coffers','Bar at the counter zone, east end of the hall','Decor wall along the solid 15.67 m north wall','Centrepiece ficus tree around the middle pillar','Potted areca palms, fiddle-leaf figs, snake plants and round bushes along the open edges and corners, kept clear of the tables, the entrance path and the bar','Entrance on the 9.20 m open edge, facing the landing','Blue round pillars on white pedestals and an 80 cm balustrade (navy balusters), as on site','Blue-grey granite floor; the north wall tiles covered with deep walnut-mahogany fluted wood-look panels under the bottle green','Blue-and-white porcelain in the pillars\' cobalt: ginger jars on the wall shelves and plates on the gallery wall','One 65 in TV, on the diagonal of the north-west corner','Front: arched gate on the road (1.70 m), main path east to the residence, 5 × 5 m garden beside it, 1.20 m approach path north to a 5 × 5 m landing','Every open side closes with roll-down clear PVC','Quiet flush-mount ceiling fans (blades about 24 cm below the ceiling) in the coffers, plus two tower ACs']],
+ decor:['Decor wall','The solid north wall, 15.67 m','Covered end to end: the old tile dado is covered with deep walnut-mahogany fluted wood-look panels (0.90 m, two-tone with the bottle green above, brass rail between; 1.28 m of wall above it to a 2.18 m ceiling), white fluted pilasters kept, emerald paint above with brass globe sconces, a dense vintage-sign gallery: weathered enamel banner signs (DIM SUM, NOODLES, CHOWMEIN) across the top of each bay, tall TEA signs, round LAGER and BEER signs, slim walnut-framed bold red, yellow and cream graphic posters, bell-shaded brass wall lamps, wall clocks and a few small prints, with a large oil still life of a Chinese bowl beside a steel thali as the statement piece under a brass picture light, and an exposed-brick bay with black wire-grid panels (green LED glow, vintage tin signs), caged lanterns and a menu board.',['Vintage-sign gallery wall: enamel banner signs, tall and round signs, bold graphic posters in slim walnut frames, bell-shaded brass lamps, clocks, and the bowl-and-thali oil under a picture light','One screen only: the 65 in TV across the north-west corner','Warm 2700 K sconces; ivy-wrapped wicker orb pendants in pairs over every table']],
  entry:['Entrance','On the 9.20 m edge, facing the landing','Guests come up the 1.20 m approach path, cross the 5 × 5 m red-oxide landing (between the hall wing and the existing restaurant) and step up through a 1.70 m opening in the balustrade, over a kilim runner, straight into the dining room.',['PVC flaps overlap, so the door is always passable','Blue round pillars either side, as on site','Magenta and white bougainvillea along the eave of every open side, cascading down the entrance columns']],
  tv:['TV corner','North-west corner · 65 in screen','A 65 in screen set exactly on the diagonal where the decor wall meets the 7.76 m open side, facing the room at 45°, on a slatted timber section that closes the corner between the wall and the corner pillar.',['Screen centre 1.62 m, bottom edge about 1.22 m, top 2.02 m under a 2.2 m ceiling at this corner','Linear LED log-effect fireplace in a white mantel console under the screen','Seen from every table on the west half of the hall']],
  couples:['Couple tables','Four tables for two','0.70 m square teak tables in burgundy linen, two chairs each, one wicker orb overhead. One sits on the west edge by the TV corner, two in the south part of the hall west of the entrance, and one beside the pillar in the west wing.',['At least 0.6 m between seated guests and aisles of 1.0 m or more around them','Adds 8 covers: 32 to 40 (check the permitted limit)','Best seats for date night: by the TV corner, or beside the pillar away from the bar']],

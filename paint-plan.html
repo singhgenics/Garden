@@ -121,6 +121,7 @@ const SPEC={
  E2:{g:'ext',name:'Fascia (slab edge)',where:'200 mm edge all round the block roof',finish:'Exterior acrylic, cream (as modelled)',prod:'Masonry primer, then 2 coats exterior acrylic',col:'#efe3cc',zone:'#e8c53a',pc:10,fc:9,coats:2},
  E3:{g:'ext',name:'Soffits',where:'Roof overhang underside and lobby ceiling',finish:'Exterior acrylic, cream',prod:'Masonry primer, then 2 coats exterior acrylic',col:'#efe3cc',zone:'#f08a3a',pc:10,fc:10,coats:2},
  D1:{g:'door',name:'Timber doors, both faces',where:'Washroom door, store door',finish:'Enamel or PU varnish (colour to confirm)',prod:'Undercoat, then 2 coats enamel or varnish',col:'#9b6a3f',zone:'#8a5cc0',pc:12,fc:12,coats:2},
+ H1:{g:'int',name:'Hall decor wall above the panels',where:'North wall of the hall, 0.94 m up to the ceiling (2.18 m), between the white pilasters',finish:'Asian Paints Duck Plume-N 9750 (#325142), washable matt emulsion',prod:'Acrylic primer, then 2 coats premium washable emulsion',col:'#325142',zone:'#1f9e8a',pc:12,fc:11,coats:2},
  I1:{g:'int',name:'Kitchen walls above tile',where:'1.90 m up to the ceiling, 4 walls',finish:'White, washable and anti-fungal',prod:'Acrylic primer, then 2 coats scrubbable acrylic',col:'#f1eee6',zone:'#3a7bd5',pc:12,fc:11,coats:2},
  I2:{g:'int',name:'Kitchen ceiling',where:'Gable ceiling, two slopes',finish:'White, anti-fungal matt',prod:'Primer, then 2 coats anti-fungal matt',col:'#f3f0ea',zone:'#86b6f3',pc:12,fc:12,coats:2},
  I3:{g:'int',name:'Dish-wash walls above tile',where:'2.00 m up to the ceiling, 4 walls',finish:'White, anti-fungal, steam-proof',prod:'Anti-fungal primer, then 2 coats anti-fungal acrylic',col:'#f1eee6',zone:'#12a3a3',pc:12,fc:11,coats:2},
@@ -128,7 +129,7 @@ const SPEC={
  I5:{g:'int',name:'Washroom feature wall',where:'0.90 to 2.40 m, 4 walls (the doodle band)',finish:'Bright orange, black line art by hand or stencil',prod:'Acrylic primer, then 2 coats washable acrylic, then line art',col:'#f28c1e',zone:'#e5461f',pc:12,fc:11,coats:2},
  I6:{g:'int',name:'Washroom upper band and ceiling',where:'2.40 to 3.00 m, 4 walls, and the ceiling',finish:'White matt',prod:'Primer, then 2 coats anti-fungal matt',col:'#f3f0ea',zone:'#e26aa5',pc:12,fc:12,coats:2}
 };
-const ORDER=['E1','E2','E3','D1','I1','I2','I3','I4','I5','I6'];
+const ORDER=['E1','E2','E3','D1','H1','I1','I2','I3','I4','I5','I6'];
 
 /* ---------- scene ---------- */
 const stage=document.getElementById('stage');
@@ -230,6 +231,8 @@ addWall('E1','z',TX0,TY0,0,[[-1.45,-0.75,0,2.1]]);                          // w
 addWall('E2','z',BX0,0,BY1+0.1,[[0.73,1.9,0,2.1],[2.35,3.15,0,2.1]]);       // west wall onto the pathway
 addWall('E3','z',BX1,TY0-0.1,BY1+0.1,E3gaps);                               // east wall, block part
 addWall('TW','z',kx1+0.05,kz0,kzOld,[[KZ(2.85),KZ(3.75),0,2.05]],{t:0.1});  // temporary wall at 4.10 m
+// hall decor wall (north wall of the hall, x 0.1 to 15.2), painted above the 0.90 m dado panels and the brass rail
+addWall('HN','x',0,0.1,15.2,[],{h:2.18});
 // store room: out of scope, shown grey
 addWall('E3s','z',BX1,BY1+0.1,SY1+0.1,[[BY1+0.15,BY1+1.05,1.8,2.5],[SY1-1.05,SY1-0.15,1.8,2.5]],{ghost:true});
 addWall('SXW','z',SX0,BY1+0.1,SY1+0.1,[],{ghost:true});
@@ -262,6 +265,8 @@ face('E1','West face onto the pathway','External','E2','x',-1,0,R(0,BY1+0.1,BH),
 face('E1','Lobby: north wall','Lobby','N1','z',1,0,R(BX0,TX0-0.1,BH),[]);
 face('E1','Lobby: washroom wall','Lobby','E1','x',-1,0,R(TY0+0.1,-0.1,BH),[[-1.45,-0.75,0,2.1]]);
 face('E1','Lobby: dish-wash wall','Lobby','N2','z',-1,0,R(BX0,TX0-0.1,BH),[[BX0+0.4,BX0+1.5,1.55,2.45]]);
+// hall decor wall: Duck Plume above the panels, less the five 0.30 m white pilasters
+face('H1','Hall decor wall (north), above the panels','Hall','HN','x',1,0.94,R(0.1,15.2,2.18),[1.4,3.45,7.3,10.0,13.75].map(x=>[x-0.15,x+0.15,0.94,2.18]));
 // fascia and soffits
 roofFace('E2','Fascia, north','External','z',-1.95,-1,17.12,22.93,BH,BH+0.2);
 roofFace('E2','Fascia, east','External','x',22.93,1,-1.95,6.63,BH,BH+0.2);
@@ -388,7 +393,7 @@ const lit=k=>{const s=SPEC[k];return sum[k]*(1/s.pc+s.coats/s.fc)*1.10;};
 document.getElementById('assume').innerHTML=[
  'Sizes come from the model (walls 3.00 m high). Dish-wash and kitchen depths are scaled from a drawing: re-measure on site.',
  'Tile heights: kitchen 1.90 m, dish wash 2.00 m, washroom 0.90 m. Tile on the kitchen north wall and dish-wash south wall is assumed.',
- 'Timber doors counted on both faces. The lobby is open to the pathway, so it gets exterior paint.',
+ 'Hall decor wall: 0.94 m to 2.18 m (ceiling height at the main wall is an estimate; it rises toward the entrance), less the five white pilasters. The 0.90 m dado below is wood-look fluted panels (walnut-mahogany, black grooves), not paint. Duck Plume #325142 is from a colour database: confirm on the Asian Paints swatch.',  'Timber doors counted on both faces. The lobby is open to the pathway, so it gets exterior paint.',
  'Colours are as modelled: a proposal to confirm. Surface condition is unknown, so allow for patching and primer.'
 ].map(s=>`<li>${s}</li>`).join('');
 
