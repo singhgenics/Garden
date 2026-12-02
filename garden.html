@@ -687,6 +687,7 @@ const PIL=[1.4,3.45,7.3,10.0,13.75];
   for(let i=0;i<n;i++){const x=i*cw,gw=cw*0.2,base=shade('#4f1f0f',0.88+r()*0.24);g.fillStyle=base;g.fillRect(x+gw,0,cw-gw,h);
    for(let k=0;k<6;k++){const gx=x+gw+1+r()*(cw-gw-2),amp=0.4+r()*1.2,ph=r()*6.28,f=1+Math.floor(r()*3);g.strokeStyle=r()<.55?'rgba(25,8,3,'+(0.18+r()*0.2)+')':'rgba(190,100,55,'+(0.1+r()*0.14)+')';g.lineWidth=0.7+r()*1.1;g.beginPath();for(let y=0;y<=h;y+=8){const xx=gx+Math.sin(y/h*6.283*f+ph)*amp;if(y===0)g.moveTo(xx,y);else g.lineTo(xx,y);}g.stroke();}
    g.fillStyle='rgba(210,120,70,.16)';g.fillRect(x+gw,0,1.5,h);}},1,1);
+ M.flutedBase=tt;
  [0.1,...PIL,15.2].forEach((x,i,a)=>{if(i===a.length-1)return;const x0=x+(i?0.2:0),x1=a[i+1]-(i<a.length-2?0.2:0);const t=tt.clone();t.needsUpdate=true;t.repeat.set((x1-x0)/1.04,0.9/1.04);
   bx(x0,x1,0,0.9,zi,zi+0.03,S({map:t,roughness:0.55,metalness:0}),DW,false);});
  bx(0.1,15.2,0.9,0.94,zi,zi+0.06,M.brass,DW,false);}
@@ -922,8 +923,8 @@ function asianArt(kind,seed,W,H){W=W||192;H=H||240;return tex(W,H,(c,w,h)=>{cons
   const gl=g.createLinearGradient(0,0,w,h);gl.addColorStop(0,'rgba(255,255,255,.07)');gl.addColorStop(0.4,'rgba(255,255,255,0)');g.fillStyle=gl;g.fillRect(0,0,w,h);},1,1);   // faint glass sheen
  const tvMat=new THREE.MeshBasicMaterial({map:tvTex,toneMapped:false});
  const cg=new THREE.Group();cg.position.set(0.72,0,0.72);cg.rotation.y=Math.PI/4;DW.add(cg);
- // slatted timber section that closes the corner between the wall and the corner pillar
- bx(-0.83,0.83,0.95,2.2,-0.06,-0.02,M.timberDark,cg);for(let x=-0.78;x<=0.79;x+=0.08)bx(x-0.022,x+0.022,0.95,2.2,-0.02,0.0,M.timber,cg,false);
+ // walnut fluted panel section that closes the corner between the wall and the corner pillar
+ {const ft=M.flutedBase.clone();ft.needsUpdate=true;ft.repeat.set(1.66/1.04,1.25/1.04);bx(-0.83,0.83,0.95,2.2,-0.06,0.0,S({map:ft,roughness:0.55}),cg);}   // same walnut-mahogany fluted panel as the dado, behind the TV
  bx(-0.83,0.83,0.9,0.95,-0.06,0.03,M.timberDark,cg);
  const W=1.43,H=0.805,cy=1.62,zf=0.11,b=0.006;const tv=new THREE.Group();tv.position.set(0,cy,zf);tv.rotation.x=-0.05;cg.add(tv);
  bx(-W/2-b,W/2+b,-H/2-b-0.012,H/2+b,-0.03,0,M.black,tv);                                    // slim black body (thicker chin at the bottom)
