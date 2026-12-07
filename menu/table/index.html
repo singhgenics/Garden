@@ -817,7 +817,9 @@ if(qd>=0||qv==='browse'||qv==='detail'){idx=Math.max(qd,0);R=0;view=qv==='detail
 else if(!reduce)requestAnimationFrame(spin); else wheel.classList.remove('free');
 requestAnimationFrame(()=>requestAnimationFrame(()=>{table.style.transition=''}));
 // ?order or #order opens the order table; ?table=12 (from the QR code on the table) fills in the table number
-if(location.hash==='#order'||new URLSearchParams(location.search).has('order'))openOrder(false);
+// ?add=crystal (from the website's Place order buttons) puts that dish on the table once, then opens the order table
+const qadd=q.get('add');if(qadd&&ALL[qadd]){addItem(qadd,'',null);history.replaceState(null,'',location.pathname+(tableNo?'?table='+tableNo:'')+'#order');openOrder(false)}
+else if(location.hash==='#order'||new URLSearchParams(location.search).has('order'))openOrder(false);
 // warm the cache for the other tables once this one is showing
 addEventListener('load',()=>setTimeout(()=>SECTIONS.forEach(S=>S.dishes.forEach(d=>{new Image().src=`assets/plates/${d.id}.webp`})),1500));
 </script>
