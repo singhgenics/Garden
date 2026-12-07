@@ -358,6 +358,15 @@ body[data-order] #toast{display:none}
  .card.mini:not(.open) .ctot{grid-row:1;gap:8px}
  .card.mini:not(.open) .ctot b{font-size:18px}
 }
+
+/* no total amount shown anywhere on the order table or the ticket */
+.ctot,.tk-tot{display:none!important}
+@media (max-aspect-ratio:1/1),(max-width:760px){
+ .card:not(.open) .card-h{grid-row:1/span 2;align-self:center;font-size:10.5px}
+ .card.mini:not(.open) .card-h{display:flex}
+ .card.mini:not(.open) .card-h b{display:none}
+ .card.mini:not(.open) .card-h span{font-size:11px;opacity:1}
+}
 </style>
 </head>
 <body data-view="table">
