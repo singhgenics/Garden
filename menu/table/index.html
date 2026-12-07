@@ -349,6 +349,15 @@ body[data-order] #toast{display:none}
  .card:not(.open) .ctot b{font-size:20px;line-height:1.1}
  .card:not(.open) #place{grid-column:2;grid-row:1/span 2;position:relative;z-index:2;width:auto;min-height:40px;padding:0 16px;font-size:10.5px;letter-spacing:.14em}
 }
+
+/* phones: while the menu scrolls, the table card shrinks to a small pill (and closes if it was open); it grows back when scrolling stops */
+@media (max-aspect-ratio:1/1),(max-width:760px){
+ .card{transition:padding .2s ease,border-radius .2s ease}
+ .card.mini:not(.open){grid-template-columns:auto;left:auto;right:8px;padding:7px 16px;border-radius:99px;column-gap:0;box-shadow:0 8px 24px #0006}
+ .card.mini:not(.open) .card-h,.card.mini:not(.open) #place{display:none}
+ .card.mini:not(.open) .ctot{grid-row:1;gap:8px}
+ .card.mini:not(.open) .ctot b{font-size:18px}
+}
 </style>
 </head>
 <body data-view="table">
@@ -820,6 +829,12 @@ $('#clear').addEventListener('click',()=>{cart=[];save();render();announce('Your
 $('#note').addEventListener('input',save);
 const showNote=f=>{$('#notebox').hidden=false;$('#notebtn').hidden=true;$('#notebtn').setAttribute('aria-expanded','true');if(f)$('#note').focus()};
 $('#notebtn').addEventListener('click',()=>showNote(true));if($('#note').value.trim())showNote(false);
+// phones: shrink the table card to a pill while the menu scrolls, restore it ~0.7 s after scrolling stops or when it is tapped
+const phoneMQ=matchMedia('(max-aspect-ratio:1/1),(max-width:760px)');let miniT;
+$('#order').addEventListener('scroll',()=>{if(!phoneMQ.matches||!dbody.dataset.order)return;const c=$('#card');
+ if(c.classList.contains('open')){c.classList.remove('open');$('#ctoggle').setAttribute('aria-expanded','false')}
+ c.classList.add('mini');clearTimeout(miniT);miniT=setTimeout(()=>c.classList.remove('mini'),700)},{passive:true});
+$('#ctoggle').addEventListener('click',()=>{clearTimeout(miniT);$('#card').classList.remove('mini')},true);
 $('#ctoggle').addEventListener('click',()=>{const o=$('#card').classList.toggle('open');$('#ctoggle').setAttribute('aria-expanded',String(o))});
 $('#place').addEventListener('click',openTicket);
 $('#tkclose').addEventListener('click',closeTicket);
