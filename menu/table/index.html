@@ -236,6 +236,14 @@ body[data-order] #stage,body[data-order] #panel,body[data-order] #intro,body[dat
 body[data-order] #toast{display:none}
 .ogroup h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid #C49A3C66;font:400 13px Mont,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--acc)}
 .ogroup h3>span{white-space:nowrap}
+.ogroup summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;border-bottom:1px solid #C49A3C66;min-height:56px;-webkit-tap-highlight-color:transparent}
+.ogroup summary::-webkit-details-marker{display:none}
+.ogroup summary h3{flex:1;min-width:0;margin:0;border-bottom:0;padding:8px 0}
+.ogroup summary:hover h3>span{color:var(--cream)}
+.ogroup .gn{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+.ogroup .gc{flex:none;width:10px;height:10px;margin:0 6px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s ease}
+.ogroup[open] .gc{transform:rotate(-135deg) translate(-2px,-2px)}
+.ogroup[open]>summary{margin-bottom:4px}
 .ogroup h3 small{font-size:10.5px;letter-spacing:.16em;opacity:.75;color:var(--cream)}
 .orow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px solid #f2e8d21f}
 .th{position:relative;width:56px;height:56px}
@@ -730,13 +738,14 @@ function render(){
  $('#clist').innerHTML=cart.map((l,i)=>`<li><span>${lineName(l)}<small>${fmt(linePrice(l))} each</small></span><span class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="One fewer ${lineName(l)}">−</button><span>${l.qty}</span><button type="button" data-q="${i}" data-d="1" aria-label="One more ${lineName(l)}">+</button></span><span class="lp">${fmt(l.qty*linePrice(l))}</span></li>`).join('');
  $('#ctotal').textContent=fmt(t);$('#place').disabled=!c;
  document.querySelectorAll('.th b[data-id]').forEach(b=>{const n=cart.filter(l=>l.id===b.dataset.id).reduce((s,l)=>s+l.qty,0);b.textContent=n||''});
+ document.querySelectorAll('.ogroup').forEach(g=>{const n=[...g.querySelectorAll('.orow')].reduce((a,r)=>a+cart.filter(l=>l.id===r.dataset.id).reduce((b,l)=>b+l.qty,0),0);g.querySelector('.gn').textContent=n?`${n} on your table`:''});
  $('#otno').hidden=!tableNo;$('#otno').textContent=tableNo?`Table ${tableNo}`:'';
  renderTable();
 }
 // the full food menu as a list, one + per dish (or one per option)
 function buildList(){
  const groups=[...SECTIONS.slice(0,4),EXTRAS,SECTIONS[4]];
- $('#olist').innerHTML=groups.map(S=>`<div class="ogroup" id="og-${S.id}" data-sec="${S.id==='forthetable'?'mains':S.id}"><h3><span>${S.name}</span><small>${S.note}</small></h3>`+S.dishes.map(d=>{
+ $('#olist').innerHTML=groups.map(S=>`<details class="ogroup" id="og-${S.id}" data-sec="${S.id==='forthetable'?'mains':S.id}"><summary><h3><span>${S.name}</span><small>${S.note}</small></h3><span class="gn"></span><span class="gc" aria-hidden="true"></span></summary>`+S.dishes.map(d=>{
   const vs=d.vars||OPT[d.id];
   const meta=[d.heat?`<span>Spice <b class="heat">${'•'.repeat(d.heat)}</b></span>`:'',d.al?`<span>Contains: ${d.al}</span>`:''].filter(Boolean).join(' · ');
   const end=d.vars?`<div class="oend"><span class="pr"><small style="font:500 10px Mont;letter-spacing:.14em;opacity:.7">FROM </small>${d.price}</span></div>`
@@ -746,7 +755,7 @@ function buildList(){
   const onT=!EXTRAS.dishes.includes(d);
   const th=onT?`<button class="th" type="button" data-see="${d.id}" aria-label="See ${dname(d)} on the turning table"><img src="${imgOf(d)}" alt="" loading="lazy"><b data-id="${d.id}"></b></button>`:`<span class="th"><img src="${imgOf(d)}" alt="" loading="lazy"><b data-id="${d.id}"></b></span>`;
   const nm=onT?`<button class="nm" type="button" data-see="${d.id}">${dname(d)}<small aria-hidden="true">See it ↗</small></button>`:dname(d);
-  return `<div class="orow" data-id="${d.id}">${th}<div><h4>${d.v==='vn'?'':vmark(d.v)}${nm}</h4><p>${d.desc}</p>${meta?`<div class="ometa">${meta}</div>`:''}</div>${end}${chips}</div>`}).join('')+'</div>').join('');
+  return `<div class="orow" data-id="${d.id}">${th}<div><h4>${d.v==='vn'?'':vmark(d.v)}${nm}</h4><p>${d.desc}</p>${meta?`<div class="ometa">${meta}</div>`:''}</div>${end}${chips}</div>`}).join('')+'</details>').join('');
 }
 let pushed=false;
 function openOrder(push=true){
@@ -755,10 +764,10 @@ function openOrder(push=true){
  $('#cbl').textContent='← Turning table';
  const here=view!=='table'?dishes()[idx]:null;setTone(here?here.tone:lastAdded?ALL[lastAdded].tone:'green');render();
  const row=here&&$(`.orow[data-id="${here.id}"]`);
- if(row){$('#order').scrollTop=0;row.scrollIntoView({block:'center'});row.classList.remove('hl');row.offsetWidth;row.classList.add('hl');markTab(SECTIONS[sec].id);setTimeout(()=>(row.querySelector('[data-add]')||row).focus({preventScroll:true}),50)}
- else{$('#order').scrollTop=0;markTab(SECTIONS[0].id);setTimeout(()=>$('#oback').focus({preventScroll:true}),50)}
+ if(row){const og=row.closest('details');if(og)og.open=true;$('#order').scrollTop=0;row.scrollIntoView({block:'center'});row.classList.remove('hl');row.offsetWidth;row.classList.add('hl');markTab(SECTIONS[sec].id);setTimeout(()=>(row.querySelector('[data-add]')||row).focus({preventScroll:true}),50)}
+ else{const lr=lastAdded&&$(`.orow[data-id="${lastAdded}"]`),lg=lr&&lr.closest('details');if(lg)lg.open=true;$('#order').scrollTop=0;markTab(SECTIONS[0].id);setTimeout(()=>$('#oback').focus({preventScroll:true}),50)}
 }
-function jumpTo(id){const g=$('#og-'+id);if(g)g.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});markTab(id)}
+function jumpTo(id){const g=$('#og-'+id);if(g)g.open=true;if(g)g.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});markTab(id)}
 function markTab(id){const tb=$('#tabs');tabs.forEach((b,i)=>{const on=SECTIONS[i].id===id;b.setAttribute('aria-current',String(on));if(on)tb.scrollTo({left:b.offsetLeft-tb.offsetLeft-(tb.clientWidth-b.offsetWidth)/2,behavior:reduce?'auto':'smooth'})})}
 let spy=0;$('#order').addEventListener('scroll',()=>{if(spy)return;spy=requestAnimationFrame(()=>{spy=0;const y=innerWidth/innerHeight<1||innerWidth<=760?150:130;let cur=null;
  document.querySelectorAll('.ogroup').forEach(g=>{if(g.getBoundingClientRect().top<=y)cur=g.dataset.sec});const id=cur||SECTIONS[0].id;
