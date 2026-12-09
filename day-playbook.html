@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Konso Daily Playbook: from the first guest to the last cash count</title>
+<meta name="description" content="One illustrated page for running Konso day to day: opening, serving, money, stock, closing, and the weekly and monthly routines.">
+<style>
+:root{--bg:#F2E8D2;--paper:#F2E8D2;--card:#FBF5E6;--ink:#17221C;--muted:#5A4C42;--line:#D9B98F;--bottle:#1F3D2E;--brass:#C49A3C;--brick:#A9533A;--blue:#2443A6;--ok:#2F6F57;--amber:#C49A3C;--red:#A9533A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:920px;margin:0 auto}
+.full{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:"Prata",Georgia,serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4.6vw,38px);color:var(--bottle)}
+h3{font-size:19px}
+p{margin:0}
+a{color:var(--brass)}
+.site{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:10px;background:var(--bottle);color:#F2E8D2;font:600 12px "Montserrat",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.site .wrap{display:flex;flex-wrap:wrap;gap:4px 18px}.site a{color:#F2E8D2;text-decoration:none;opacity:.85}.site a:hover{opacity:1;text-decoration:underline}.site b{color:var(--brass)}
+.mast{background:var(--bottle);color:#F2E8D2;padding-block:34px 40px}
+.mast h1{font-size:clamp(36px,8vw,70px);color:#F2E8D2}.mast h1 em{color:var(--brass);font-style:normal}
+.mast p{max-width:60ch;margin-top:14px;color:#EADFC6;font-size:18px}
+.rail{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.rail a{flex:none;font:600 12px "Montserrat";letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--bottle);padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.rail a:hover{background:var(--bottle);color:#F2E8D2}
+section{padding-top:56px;scroll-margin-top:52px}
+.kicker{font:600 12px "Montserrat";letter-spacing:.14em;text-transform:uppercase;color:var(--brick);margin-bottom:8px}
+.lead{margin-top:12px;color:var(--muted);max-width:62ch}
+.fig{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.grid{display:grid;gap:14px;margin-top:22px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
+.card h3{margin:8px 0 6px}
+.card p,.card li{font-size:15.5px}
+.card ul{margin:6px 0 0;padding-left:20px}
+.ico{width:52px;height:52px;color:var(--bottle)}
+.ico.b{color:var(--blue)}.ico.r{color:var(--brick)}.ico.g{color:var(--ok)}
+.tag{display:inline-block;font:600 11px "Montserrat";letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 10px;background:var(--bottle);color:#F2E8D2}
+.tag.b{background:var(--blue)}.tag.r{background:var(--brick)}.tag.k{background:var(--brass);color:#17221C}
+.steps{counter-reset:s;list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:460px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;position:relative}
+.steps li::before{content:counter(s);position:absolute;top:10px;right:12px;font:700 13px "Montserrat";color:var(--brick)}
+.steps b{display:block;font-size:16px;margin-top:6px}
+.steps span{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
+.steps em{font-style:normal;font:600 12px "Montserrat";color:var(--ok)}
+.call{margin-top:22px;border-left:5px solid var(--brass);background:var(--card);border-radius:0 12px 12px 0;padding:14px 18px}
+.call b{color:var(--bottle)}
+.call.warn{border-left-color:var(--brick)}
+table{width:100%;border-collapse:collapse;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px "Montserrat";letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:#F2E8D2}
+tr:last-child td{border-bottom:0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:22px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 6px 10px;min-height:128px;font-size:12.5px;line-height:1.35}
+.day b{display:block;font:700 12px "Montserrat";letter-spacing:.08em;text-transform:uppercase;color:var(--bottle);margin-bottom:5px}
+.day.big{background:var(--bottle);color:#F2E8D2;border-color:var(--bottle)}.day.big b{color:var(--brass)}
+.day i{display:block;font-style:normal;margin-top:3px}
+@media(max-width:640px){.week{grid-template-columns:1fr 1fr}.day{min-height:0}}
+.blank{display:inline-block;min-width:90px;border-bottom:1.5px solid var(--muted)}
+.sos{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sos div{background:var(--brick);color:#FBF5E6;border-radius:12px;padding:10px 16px;font-weight:600}
+.sos b{font-family:"Prata",serif;font-weight:400;font-size:24px;margin-right:6px}
+footer{margin-top:64px;color:var(--muted);font-size:14px}
+@media print{.rail,.site{display:none}body{background:#fff}.card,.fig,.steps li,.day{break-inside:avoid}section{padding-top:28px}}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Montserrat:wght@400;500;600;700&display=swap">
+</head>
+<body>
+
+<!-- icon set: simple line icons, drawn here once and reused -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-face" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="20" r="2" fill="currentColor"/><circle cx="30" cy="20" r="2" fill="currentColor"/><path d="M16 28c2.5 5 13.5 5 16 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 48 48"><path d="M13 8h22l-3 32H16z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 20h18" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 16h16M16 23h16M16 30h9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 48 48"><path d="M6 24L42 8 32 40 22 28z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M22 28l20-20" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-wok" viewBox="0 0 48 48"><path d="M6 20h30c0 12-7 18-15 18S6 32 6 20z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M36 22l9-4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 8c-2 3 2 4 0 8M22 8c-2 3 2 4 0 8M30 8c-2 3 2 4 0 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 48 48"><path d="M10 34c0-12 4-22 14-22s14 10 14 22z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M6 34h36M24 8v4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="40" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-plate" viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="26" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 8v10M12 8v10M16 8v10M12 18v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-rupee" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 15h16M16 21h16M18 15c8 0 10 9 0 9l10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-table" viewBox="0 0 48 48"><ellipse cx="24" cy="18" rx="17" ry="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 25v16M14 41h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M12 29l-4 4M36 29l4 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 48 48"><path d="M6 15l18-8 18 8v20l-18 8-18-8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M6 15l18 8 18-8M24 23v20" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 13v12l8 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 48 48"><circle cx="15" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 24h18M36 24v7M42 24v5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-broom" viewBox="0 0 48 48"><path d="M36 6L22 26" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M16 24l12 8-6 12-14-4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 48 48"><path d="M24 6c2 8 12 12 12 22a12 12 0 01-24 0c0-5 3-8 5-10 0 4 2 6 4 6 0-6-1-12 3-18z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 48 48"><path d="M8 8h14c2 0 2 2 2 2v30s0-2-2-2H8zM40 8H26c-2 0-2 2-2 2v30s0-2 2-2h14z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bin" viewBox="0 0 48 48"><path d="M10 12h28M18 12V7h12v5M13 12l2 30h18l2-30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 20v16M28 20v16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="37" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 48 48"><path d="M6 6v36h36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 32l9-9 7 6 11-14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-people" viewBox="0 0 48 48"><circle cx="17" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="18" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 40c0-8 5-13 12-13s12 5 12 13M30 29c7 0 13 4 13 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-bottle" viewBox="0 0 48 48"><path d="M20 5h8v9l5 8v20H15V22l5-8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 30h18" stroke="currentColor" stroke-width="3"/></symbol>
+  </defs>
+</svg>
+
+<nav class="site full" aria-label="Konso site"><div class="wrap"><b>Konso</b><a href="garden.html">3D model</a><a href="sop.html">Service playbook</a><a href="stock-routine.html">Stock routine</a><a href="opening-checklist.html">Opening checklist</a><a href="stock-plan.html">Stock plan</a></div></nav>
+
+<header class="mast full"><div class="wrap">
+  <h1>A day at <em>Konso</em></h1>
+  <p>One page that runs the whole day, from the first delivery to the last cash count. Read it once, then use it as your daily map. It links to the detailed pages when you need more.</p>
+</div></header>
+
+<div class="rail full"><div class="wrap" style="display:flex;gap:6px">
+  <a href="#day">The day</a><a href="#team">Who does what</a><a href="#open">Open</a><a href="#serve">Serve</a><a href="#loop">Floor loop</a><a href="#money">Money</a><a href="#stock">Stock</a><a href="#close">Close</a><a href="#rhythm">Week &amp; month</a><a href="#numbers">Numbers</a><a href="#wrong">If it goes wrong</a>
+</div></div>
+
+<main class="wrap">
+
+<!-- 1. THE DAY -->
+<section id="day">
+  <div class="kicker">The big picture</div>
+  <h2>The day in one line</h2>
+  <p class="lead">Every day has the same five parts. If you know which part you are in, you know what to do next.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 900 250" role="img" aria-label="Timeline of a Konso day: prepare, open with happy hour, evening service, last orders and close down">
+      <rect x="20" y="104" width="860" height="14" rx="7" fill="#D9B98F"/>
+      <rect x="20" y="104" width="150" height="14" rx="7" fill="#1F3D2E"/>
+      <rect x="170" y="104" width="250" height="14" fill="#C49A3C"/>
+      <rect x="420" y="104" width="300" height="14" fill="#A9533A"/>
+      <rect x="720" y="104" width="160" height="14" rx="7" fill="#2443A6"/>
+      <g fill="#FBF5E6" stroke="#17221C" stroke-width="3"><circle cx="20" cy="111" r="11"/><circle cx="170" cy="111" r="11"/><circle cx="420" cy="111" r="11"/><circle cx="720" cy="111" r="11"/><circle cx="880" cy="111" r="11"/></g>
+      <g font-family="Montserrat,sans-serif" text-anchor="middle">
+        <text x="95" y="42" font-size="15" font-weight="700" fill="#1F3D2E">1 · GET READY</text>
+        <text x="95" y="62" font-size="13" fill="#5A4C42">prep, clean, count,</text><text x="95" y="78" font-size="13" fill="#5A4C42">huddle</text>
+        <text x="295" y="42" font-size="15" font-weight="700" fill="#8A6420">2 · OPEN</text>
+        <text x="295" y="62" font-size="13" fill="#5A4C42">happy hour 12 to 6</text><text x="295" y="78" font-size="13" fill="#5A4C42">(beer only)</text>
+        <text x="570" y="42" font-size="15" font-weight="700" fill="#A9533A">3 · BUSY SERVICE</text>
+        <text x="570" y="62" font-size="13" fill="#5A4C42">dinner, full floor,</text><text x="570" y="78" font-size="13" fill="#5A4C42">the screens run the show</text>
+        <text x="800" y="42" font-size="15" font-weight="700" fill="#2443A6">4 · WIND DOWN</text>
+        <text x="800" y="62" font-size="13" fill="#5A4C42">last orders, bills,</text><text x="800" y="78" font-size="13" fill="#5A4C42">start clearing</text>
+        <text x="8" y="146" font-size="12" fill="#5A4C42" text-anchor="start">~2 h before</text>
+        <text x="170" y="146" font-size="12" fill="#5A4C42">12:00 doors open</text>
+        <text x="420" y="146" font-size="12" fill="#5A4C42">6:00 dinner</text>
+        <text x="720" y="146" font-size="12" fill="#5A4C42">8:00 on</text>
+        <text x="892" y="146" font-size="12" fill="#5A4C42" text-anchor="end">close</text>
+      </g>
+      <rect x="20" y="170" width="860" height="56" rx="12" fill="#1F3D2E"/>
+      <g font-family="Montserrat,sans-serif" fill="#F2E8D2"><text x="450" y="195" text-anchor="middle" font-size="16" font-weight="700">5 · CLOSE DOWN: count the cash, count the stock, clean, lock</text><text x="450" y="214" text-anchor="middle" font-size="13" fill="#EADFC6">Then tomorrow is ready before you leave.</text></g>
+    </svg>
+    <figcaption>Opening hours follow the four Konso dayparts: 12 to 3, 3 to 6, 6 to 8, and 8 to close. Confirm the licensed closing hour with the excise department and the panchayat.</figcaption>
+  </figure>
+</section>
+
+<!-- 2. TEAM -->
+<section id="team">
+  <div class="kicker">People</div>
+  <h2>Who does what</h2>
+  <p class="lead">Two owners and a small crew. Everyone has one clear job. A suggested split, change it once you see the real rush.</p>
+  <div class="grid g3">
+    <div class="card"><svg class="ico"><use href="#i-face"/></svg><span class="tag">Owner 1</span><h3>Floor lead</h3><p>Greets, seats, takes orders, handles guests and complaints. Walks the floor loop. Closes bills with the guest.</p></div>
+    <div class="card"><svg class="ico b"><use href="#i-rupee"/></svg><span class="tag b">Owner 2</span><h3>Money and stock</h3><p>Deliveries, supplier orders, POS, cash, Day close, the Monday count. Helps on the floor in the rush.</p></div>
+    <div class="card"><svg class="ico r"><use href="#i-bottle"/></svg><span class="tag r">Bartender</span><h3>Bar</h3><p>Makes drinks in ticket order, keeps chillers full and glasses clean, checks age before every alcohol sale.</p></div>
+    <div class="card"><svg class="ico"><use href="#i-wok"/></svg><span class="tag">Chef</span><h3>Kitchen</h3><p>Runs the hot line, reads the allergy notes aloud, decides what is "ran out", keeps the prep labelled.</p></div>
+    <div class="card"><svg class="ico b"><use href="#i-plate"/></svg><span class="tag b">Helper</span><h3>Prep and plating</h3><p>Chops, preps, plates, restocks the line. In a rush only plates.</p></div>
+    <div class="card"><svg class="ico g"><use href="#i-broom"/></svg><span class="tag k">Cleaner</span><h3>Clean and wash</h3><p>Resets tables in 3 minutes, washes dishes, toilets, bins. Never waits to be asked.</p></div>
+  </div>
+  <p class="call"><b>One rule for the owners:</b> whoever is on the floor is not in the back office. Money and stock jobs happen before opening, in the quiet 3 to 6 hours, and after close.</p>
+</section>
+
+<!-- 3. OPEN -->
+<section id="open">
+  <div class="kicker">Part 1 · Get ready</div>
+  <h2>Before the doors open</h2>
+  <p class="lead">Aim to start about two hours before opening. Do the three jobs side by side, then meet for 3 minutes.</p>
+  <div class="grid g3">
+    <div class="card"><svg class="ico r"><use href="#i-flame"/></svg><h3>Kitchen and bar</h3><ul><li>Gas on, no smell</li><li>Write fridge and freezer temperatures</li><li>Prep the day's food, label with the date</li><li>Fill beer chillers, ice, clean glasses</li><li>Receive any delivery and date every box</li></ul></div>
+    <div class="card"><svg class="ico g"><use href="#i-table"/></svg><h3>Floor</h3><ul><li>Mop, wipe tables, clean toilet</li><li>Set tables: cutlery, napkins, sauces, menus</li><li>Curtains, fans and lights for the weather</li><li>Reserved cards on booked tables, 10 minutes early</li></ul></div>
+    <div class="card"><svg class="ico b"><use href="#i-tablet"/></svg><h3>Systems</h3><ul><li>Tablets charged, POS and screens on</li><li>Log in with your own PIN and clock in</li><li>Cash float in the drawer, counted</li><li>Check the printer has paper</li></ul></div>
+  </div>
+  <div class="call"><b>The 3-minute huddle, standing, before the first guest.</b> Say out loud: today's bookings · today's specials · what has run out · guests who need extra care · who covers which tables · one thing we will do better today.</div>
+  <p class="lead">The full tick list is in the <a href="sop.html#daily">Service playbook</a> and the <a href="opening-checklist.html">Opening checklist</a>.</p>
+</section>
+
+<!-- 4. SERVE -->
+<section id="serve">
+  <div class="kicker">Part 2 · Serve</div>
+  <h2>One guest, start to finish</h2>
+  <p class="lead">Nine steps. Everything goes through the tablet, nothing is shouted. Times are targets, test them in your practice evenings.</p>
+  <ol class="steps">
+    <li><svg class="ico"><use href="#i-face"/></svg><b>Greet and seat</b><span>Smile, "Welcome to Konso." Walk them, do not point.</span><em>30 seconds</em></li>
+    <li><svg class="ico b"><use href="#i-glass"/></svg><b>Water and menus</b><span>Say the special. Ask about allergies.</span><em>2 minutes</em></li>
+    <li><svg class="ico r"><use href="#i-tablet"/></svg><b>Take the order</b><span>Drinks and food together. Read it back. Allergy goes on the ticket.</span><em>by 4 minutes</em></li>
+    <li><svg class="ico g"><use href="#i-send"/></svg><b>Tap SEND</b><span>Food shows in the kitchen, drinks at the bar. Check it says "Sent".</span><em>by 5 minutes</em></li>
+    <li><svg class="ico"><use href="#i-wok"/></svg><b>Cook and pour</b><span>Oldest ticket first. Say "Heard". Bar about 5 min, food about 15.</span><em>kitchen and bar</em></li>
+    <li><svg class="ico b"><use href="#i-bell"/></svg><b>Ring the bell</b><span>Finished food and drinks wait at the pass with the table number.</span><em>chef and bartender</em></li>
+    <li><svg class="ico r"><use href="#i-plate"/></svg><b>Serve</b><span>Drinks first, then all the food together. Name each dish.</span><em>within 90 seconds</em></li>
+    <li><svg class="ico g"><use href="#i-rupee"/></svg><b>Check back, bill, thank</b><span>A real question after 2 minutes. Bill when asked. Thank them at the door.</span><em>bill within 2 minutes</em></li>
+    <li><svg class="ico"><use href="#i-table"/></svg><b>Reset the table</b><span>Clear, wipe, set again. Ready for the next guest.</span><em>3 minutes</em></li>
+  </ol>
+  <div class="call warn"><b>Three things you never skip:</b> 1. Ask about allergies at every table. 2. Check age (21 and over) before every alcohol sale, and no more drinks for a guest who is drunk. 3. No ticket, no cooking.</div>
+  <p class="lead">How to speak, how to handle each kind of guest, and how to fix mistakes are in the <a href="sop.html#guest">Service playbook</a>.</p>
+</section>
+
+<!-- 5. FLOOR LOOP -->
+<section id="loop">
+  <div class="kicker">Part 3 · During service</div>
+  <h2>The floor loop</h2>
+  <p class="lead">The floor lead keeps moving in a circle. Every few minutes, look at four things in the same order. You catch most problems before the guest does.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 900 320" role="img" aria-label="The floor loop: door, tables, bar screen, kitchen screen, then back to the door">
+      <g font-family="Montserrat,sans-serif" text-anchor="middle">
+        <circle cx="450" cy="160" r="104" fill="none" stroke="#D9B98F" stroke-width="3" stroke-dasharray="6 8"/>
+        <g fill="#C49A3C"><path d="M-9-7L9 0L-9 7z" transform="translate(523.5 86.5) rotate(45)"/><path d="M-9-7L9 0L-9 7z" transform="translate(523.5 233.5) rotate(135)"/><path d="M-9-7L9 0L-9 7z" transform="translate(376.5 233.5) rotate(225)"/><path d="M-9-7L9 0L-9 7z" transform="translate(376.5 86.5) rotate(315)"/></g>
+        <text x="450" y="154" font-size="17" font-weight="700" fill="#1F3D2E">Every 5 to 10</text>
+        <text x="450" y="176" font-size="17" font-weight="700" fill="#1F3D2E">minutes</text>
+        <g><rect x="360" y="14" width="180" height="62" rx="14" fill="#1F3D2E"/><text x="450" y="40" font-size="15" font-weight="700" fill="#F2E8D2">1 · THE DOOR</text><text x="450" y="60" font-size="13" fill="#EADFC6">anyone waiting? greet</text></g>
+        <g><rect x="570" y="130" width="220" height="62" rx="14" fill="#C49A3C"/><text x="680" y="156" font-size="15" font-weight="700" fill="#17221C">2 · THE TABLES</text><text x="680" y="176" font-size="13" fill="#17221C">empty glass? plate? eyes up?</text></g>
+        <g><rect x="360" y="244" width="180" height="62" rx="14" fill="#2443A6"/><text x="450" y="270" font-size="15" font-weight="700" fill="#F2E8D2">3 · THE SCREENS</text><text x="450" y="290" font-size="13" fill="#DDE3F7">any amber or red ticket?</text></g>
+        <g><rect x="110" y="130" width="220" height="62" rx="14" fill="#A9533A"/><text x="220" y="156" font-size="15" font-weight="700" fill="#FBF5E6">4 · THE PASS</text><text x="220" y="176" font-size="13" fill="#FBF5E6">food waiting? serve it now</text></g>
+      </g>
+    </svg>
+    <figcaption>A ticket turns amber when it is late and red when very late. After 12 minutes check with the kitchen, after 20 an owner goes to the table.</figcaption>
+  </figure>
+</section>
+
+<!-- 6. MONEY -->
+<section id="money">
+  <div class="kicker">Part 4 · Money</div>
+  <h2>Where the money goes</h2>
+  <p class="lead">Every rupee follows one path. If it does not go through the POS, it did not happen, and you cannot find it later.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 900 250" role="img" aria-label="Money flow: guest pays, POS bill, cash drawer or UPI or card, Day close with cash count, Z report and backup">
+      <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#1F3D2E"/></marker></defs>
+      <g font-family="Montserrat,sans-serif" text-anchor="middle">
+        <g><rect x="10" y="80" width="140" height="84" rx="14" fill="#FBF5E6" stroke="#1F3D2E" stroke-width="3"/><text x="80" y="115" font-size="15" font-weight="700" fill="#1F3D2E">GUEST</text><text x="80" y="136" font-size="13" fill="#5A4C42">asks for the bill</text></g>
+        <path d="M150 122h38" stroke="#1F3D2E" stroke-width="3" marker-end="url(#ar)"/>
+        <g><rect x="190" y="80" width="150" height="84" rx="14" fill="#1F3D2E"/><text x="265" y="110" font-size="15" font-weight="700" fill="#F2E8D2">POS BILL</text><text x="265" y="130" font-size="12.5" fill="#EADFC6">GST invoice: food</text><text x="265" y="147" font-size="12.5" fill="#EADFC6">VAT invoice: liquor</text></g>
+        <path d="M340 122H361V71H380" fill="none" stroke="#1F3D2E" stroke-width="3" marker-end="url(#ar)"/><path d="M361 122V161H380" fill="none" stroke="#1F3D2E" stroke-width="3" marker-end="url(#ar)"/>
+        <g><rect x="382" y="40" width="150" height="62" rx="14" fill="#C49A3C"/><text x="457" y="66" font-size="15" font-weight="700" fill="#17221C">CASH</text><text x="457" y="85" font-size="12.5" fill="#17221C">into the drawer</text></g>
+        <g><rect x="382" y="130" width="150" height="62" rx="14" fill="#2443A6"/><text x="457" y="156" font-size="15" font-weight="700" fill="#F2E8D2">UPI / CARD</text><text x="457" y="175" font-size="12.5" fill="#DDE3F7">wait for success</text></g>
+        <path d="M532 71H572V122H610" fill="none" stroke="#1F3D2E" stroke-width="3" marker-end="url(#ar)"/><path d="M532 161H572V122" fill="none" stroke="#1F3D2E" stroke-width="3"/>
+        <g><rect x="612" y="80" width="150" height="84" rx="14" fill="#A9533A"/><text x="687" y="112" font-size="15" font-weight="700" fill="#FBF5E6">DAY CLOSE</text><text x="687" y="132" font-size="12.5" fill="#FBF5E6">count the drawer,</text><text x="687" y="148" font-size="12.5" fill="#FBF5E6">press Close day</text></g>
+        <path d="M762 122h30" stroke="#1F3D2E" stroke-width="3" marker-end="url(#ar)"/>
+        <g><rect x="794" y="80" width="100" height="84" rx="14" fill="#FBF5E6" stroke="#1F3D2E" stroke-width="3"/><text x="844" y="112" font-size="14" font-weight="700" fill="#1F3D2E">Z REPORT</text><text x="844" y="132" font-size="12.5" fill="#5A4C42">+ automatic</text><text x="844" y="148" font-size="12.5" fill="#5A4C42">backup</text></g>
+        <text x="450" y="232" font-size="14" fill="#5A4C42">Money out (suppliers, repairs, small buys) goes in Expenses the same day, with a photo of the bill.</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="grid g2">
+    <div class="card"><svg class="ico"><use href="#i-key"/></svg><h3>Rules that protect you</h3><ul><li>Each person logs in with their own PIN.</li><li>Voids and discounts need the manager PIN. Say why in the note.</li><li>The drawer opens only on a cash sale. Never "just to check".</li><li>Never add a service charge unless the guest agreed.</li><li>If the card or UPI is slow, wait for "success" before the guest leaves.</li></ul></div>
+    <div class="card"><svg class="ico g"><use href="#i-rupee"/></svg><h3>End of every day</h3><ul><li>All tables paid or cancelled.</li><li>Count the drawer, note any difference (do not hide it).</li><li>Day close prints the Z report.</li><li>Write the day's expenses in the POS.</li><li>Every week copy the backup folder to Google Drive or a USB drive.</li></ul></div>
+  </div>
+  <p class="call"><b>Check with your accountant:</b> your GST and VAT filing dates, the right invoice rates, and how to treat tips. The POS prepares the reports, the filing deadlines are for your CA to confirm.</p>
+</section>
+
+<!-- 7. STOCK -->
+<section id="stock">
+  <div class="kicker">Part 5 · Stock</div>
+  <h2>Stock in three habits</h2>
+  <p class="lead">The POS keeps a running count. Your job is to feed it three things and match it against the shelf.</p>
+  <div class="grid g3">
+    <div class="card"><svg class="ico"><use href="#i-box"/></svg><span class="tag">When it arrives</span><h3>1. Receive</h3><p>Check against the order, check quality and temperature, write the date on every box, then <b>Purchases → Receive goods</b> in the POS.</p></div>
+    <div class="card"><svg class="ico r"><use href="#i-bin"/></svg><span class="tag r">When it is lost</span><h3>2. Record waste</h3><p>Spoiled, dropped, over-prepared, staff meal? 20 seconds in <b>Inventory → Waste</b> with the reason. Waste you write down teaches you. Waste you hide costs you.</p></div>
+    <div class="card"><svg class="ico b"><use href="#i-chart"/></svg><span class="tag b">Every night</span><h3>3. Closing count</h3><p>Count about 22 key items on paper, type them in <b>Inventory → Closing count</b>. It drafts tomorrow's order list.</p></div>
+  </div>
+
+  <h3 style="margin-top:34px">First in, first out (FIFO)</h3>
+  <p class="lead">Always use the oldest first. New stock goes behind, old stock stays in front.</p>
+  <figure class="fig">
+    <svg viewBox="0 70 900 150" role="img" aria-label="A shelf where older boxes dated 12 are in front and newer boxes dated 14 are behind, with an arrow showing new stock goes to the back">
+      <g font-family="Montserrat,sans-serif" text-anchor="middle">
+        <rect x="30" y="150" width="840" height="12" rx="4" fill="#4A2A1E"/>
+        <g>
+          <rect x="60" y="90" width="110" height="60" rx="6" fill="#C49A3C"/><text x="115" y="116" font-size="14" font-weight="700" fill="#17221C">USE FIRST</text><text x="115" y="136" font-size="13" fill="#17221C">dated 12 Dec</text>
+          <rect x="190" y="90" width="110" height="60" rx="6" fill="#C49A3C"/><text x="245" y="116" font-size="14" font-weight="700" fill="#17221C">USE FIRST</text><text x="245" y="136" font-size="13" fill="#17221C">dated 12 Dec</text>
+          <rect x="400" y="90" width="110" height="60" rx="6" fill="#DCCBA3"/><text x="455" y="116" font-size="14" font-weight="700" fill="#17221C">newer</text><text x="455" y="136" font-size="13" fill="#17221C">dated 14 Dec</text>
+          <rect x="530" y="90" width="110" height="60" rx="6" fill="#DCCBA3"/><text x="585" y="116" font-size="14" font-weight="700" fill="#17221C">newer</text><text x="585" y="136" font-size="13" fill="#17221C">dated 14 Dec</text>
+        </g>
+        <path d="M740 120H660" stroke="#1F3D2E" stroke-width="4" marker-end="url(#ar2)"/>
+        <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#1F3D2E"/></marker></defs>
+        <text x="800" y="112" font-size="14" font-weight="700" fill="#1F3D2E">NEW DELIVERY</text><text x="800" y="132" font-size="13" fill="#1F3D2E">goes behind the rest</text>
+        <text x="180" y="196" font-size="14" fill="#5A4C42">FRONT (you reach here first)</text>
+        <text x="600" y="196" font-size="14" fill="#5A4C42">BACK</text>
+      </g>
+    </svg>
+  </figure>
+
+  <h3 style="margin-top:34px">Label everything you prepare</h3>
+  <div class="grid g2">
+    <figure class="fig" style="margin-top:14px">
+      <svg viewBox="0 0 360 220" role="img" aria-label="Example prep label with item, made date, use-by date and initials">
+        <g font-family="Montserrat,sans-serif">
+          <rect x="10" y="10" width="340" height="200" rx="14" fill="#FBF5E6" stroke="#1F3D2E" stroke-width="4"/>
+          <rect x="10" y="10" width="340" height="44" rx="12" fill="#1F3D2E"/>
+          <text x="180" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#F2E8D2">KONSO · PREP LABEL</text>
+          <text x="28" y="86" font-size="13" fill="#5A4C42">ITEM</text><text x="90" y="86" font-size="17" font-weight="700" fill="#17221C">Sliced cabbage</text><path d="M90 92h244" stroke="#C49A3C" stroke-width="2"/>
+          <text x="28" y="122" font-size="13" fill="#5A4C42">MADE</text><text x="90" y="122" font-size="17" font-weight="700" fill="#17221C">Tue 9 Dec, 11:30</text><path d="M90 128h244" stroke="#C49A3C" stroke-width="2"/>
+          <text x="28" y="158" font-size="13" fill="#A9533A" font-weight="700">USE BY</text><text x="90" y="158" font-size="17" font-weight="700" fill="#A9533A">________ (see shelf life)</text>
+          <text x="28" y="194" font-size="13" fill="#5A4C42">BY</text><text x="90" y="194" font-size="17" font-weight="700" fill="#17221C">initials: __</text>
+        </g>
+      </svg>
+      <figcaption>Masking tape and a marker work. Stick it on the lid, not the box side.</figcaption>
+    </figure>
+    <div class="card" style="margin-top:14px"><h3>Simple rules</h3><ul><li>No label means throw it away, or use it today.</li><li>Cover and date raw and cooked items. Raw meat on the lowest shelf, away from cooked food.</li><li>Write the use-by from the shelf-life table in the <a href="stock-plan.html">stock plan</a>, then stick to it.</li><li>On the closing sheet, write what to <b>use first</b> tomorrow.</li><li>Unsure if it is safe? It is not. Bin it and write it as waste.</li></ul></div>
+  </div>
+  <p class="lead">The counting sheets, the Monday full count and how to read the gaps are on the <a href="stock-routine.html">Stock routine</a> page.</p>
+</section>
+
+<!-- 8. CLOSE -->
+<section id="close">
+  <div class="kicker">Part 6 · Close down</div>
+  <h2>Close in this order</h2>
+  <p class="lead">Last orders, bills paid, then work down the list. When the list is done, tomorrow is already half ready.</p>
+  <ol class="steps">
+    <li><svg class="ico r"><use href="#i-tablet"/></svg><b>Settle everything</b><span>All orders paid or cancelled on the tablet.</span></li>
+    <li><svg class="ico g"><use href="#i-rupee"/></svg><b>Count and close the day</b><span>Drawer, Day close, Z report, expenses.</span></li>
+    <li><svg class="ico b"><use href="#i-chart"/></svg><b>Closing stock count</b><span>22 items on paper, then in the POS. Note "use first".</span></li>
+    <li><svg class="ico"><use href="#i-box"/></svg><b>Cover and store food</b><span>Label with the date, fridge, raw below cooked.</span></li>
+    <li><svg class="ico r"><use href="#i-flame"/></svg><b>Gas off</b><span>At the main valve. Say it aloud, "Gas is off".</span></li>
+    <li><svg class="ico g"><use href="#i-broom"/></svg><b>Clean</b><span>Kitchen, dish room, bar, floors, toilet.</span></li>
+    <li><svg class="ico b"><use href="#i-bin"/></svg><b>Bins and path</b><span>Bins out, entrance and path swept.</span></li>
+    <li><svg class="ico"><use href="#i-key"/></svg><b>Switch off and lock</b><span>Lights, fans, music, curtains down, gate locked.</span></li>
+    <li><svg class="ico r"><use href="#i-book"/></svg><b>Five-minute review</b><span>One thing that went well, one thing to fix, guest names to write down.</span></li>
+  </ol>
+</section>
+
+<!-- 9. RHYTHM -->
+<section id="rhythm">
+  <div class="kicker">Beyond the day</div>
+  <h2>Your week and your month</h2>
+  <p class="lead">Fixed days make the boring jobs happen. Pick your own days, then keep them every week.</p>
+  <div class="week" aria-label="A suggested week">
+    <div class="day big"><b>Mon</b>Your quietest day<i>Full stock count, both owners</i><i>Read stock gaps</i><i>Weekly 15 min review</i></div>
+    <div class="day"><b>Tue</b>Order day<i>"Low only" list, place orders</i></div>
+    <div class="day"><b>Wed</b>Normal<i>Check fridge, chiller and freezer logs</i></div>
+    <div class="day"><b>Thu</b>Prep<i>Deep-clean one area (rotate)</i></div>
+    <div class="day"><b>Fri</b>Order day<i>Weekend stock in</i><i>Backup copy to Drive</i></div>
+    <div class="day"><b>Sat</b>Usually busy<i>Extra hands, more prep</i></div>
+    <div class="day"><b>Sun</b>Usually busy<i>Reply to the week's reviews</i></div>
+  </div>
+  <p class="call">This is a starter pattern, not a rule. Move it around your real quiet day. The stock plan suggests Monday for the full count and ordering twice a week.</p>
+  <div class="grid g2">
+    <div class="card"><svg class="ico"><use href="#i-clock"/></svg><h3>Every week</h3><ul><li>Full stock count and the gap review.</li><li>Look at the numbers (next section) together for 15 minutes.</li><li>Read every review and every complaint. Choose one thing to improve.</li><li>Copy the POS backup folder off the computer.</li><li>Check staff hours against pay.</li></ul></div>
+    <div class="card"><svg class="ico r"><use href="#i-book"/></svg><h3>Every month</h3><ul><li>GST and VAT returns with your accountant, on the dates they give you.</li><li>Pay staff and suppliers. Note what is due next month.</li><li>Look at the profit snapshot: sales, food cost, wages, rent.</li><li>Pest control visit, deep clean the hood and drains, gas and equipment check.</li><li>Check licence expiry dates (trade licence, FSSAI, excise, fire NOC). Renew early.</li></ul></div>
+  </div>
+</section>
+
+<!-- 10. NUMBERS -->
+<section id="numbers">
+  <div class="kicker">Know how you are doing</div>
+  <h2>Six numbers worth knowing</h2>
+  <p class="lead">Every one comes from the POS Reports. Write the week's figure on the wall next to your target. Set the targets after two real weeks, not before.</p>
+  <div style="overflow-x:auto"><table style="min-width:560px">
+    <tr><th>Number</th><th>What it tells you</th><th>Where to find it</th><th>Our target</th></tr>
+    <tr><td><b>Sales and covers</b></td><td>How busy, and which daypart is quiet</td><td>Reports → Daily revenue, Hours</td><td><span class="blank"></span></td></tr>
+    <tr><td><b>Average bill per guest</b></td><td>Are we selling a second drink or dessert?</td><td>Dashboard</td><td><span class="blank"></span></td></tr>
+    <tr><td><b>Food cost %</b></td><td>How much of each sale is ingredients</td><td>Reports → Menu costing, Stock valuation</td><td><span class="blank"></span></td></tr>
+    <tr><td><b>Waste</b></td><td>What we throw away and why</td><td>Reports → Stock movement</td><td><span class="blank"></span></td></tr>
+    <tr><td><b>Stock gaps</b></td><td>Counted versus expected. The same item short every week needs a look</td><td>Monday gap review</td><td><span class="blank"></span></td></tr>
+    <tr><td><b>Guest signals</b></td><td>Returning guests, complaints, remakes, star rating</td><td>Weekly review</td><td><span class="blank"></span></td></tr>
+  </table></div>
+</section>
+
+<!-- 11. WRONG -->
+<section id="wrong">
+  <div class="kicker">Don't panic</div>
+  <h2>If it goes wrong</h2>
+  <p class="lead">Always the same four moves: listen, say sorry once, fix it, tell an owner.</p>
+  <div class="grid g3">
+    <div class="card"><svg class="ico r"><use href="#i-clock"/></svg><h3>Food is late</h3><p>After 12 minutes ask the kitchen. Tell the guest honestly, bring water. After 20 minutes an owner goes to the table.</p></div>
+    <div class="card"><svg class="ico"><use href="#i-plate"/></svg><h3>Wrong or cold dish</h3><p>Say sorry, take it away, remake it. Do not argue whose mistake it was.</p></div>
+    <div class="card"><svg class="ico b"><use href="#i-people"/></svg><h3>Allergy worry</h3><p>Do not serve it. Chef remakes with clean tools. If someone feels unwell, call 108 and an owner.</p></div>
+    <div class="card"><svg class="ico g"><use href="#i-bottle"/></svg><h3>Drunk guest</h3><p>Stop alcohol, offer water and food. An owner speaks calmly. Never touch a guest.</p></div>
+    <div class="card"><svg class="ico r"><use href="#i-phone"/></svg><h3>System or power down</h3><p>Torch at bar and kitchen, keep the fridge shut, curtains up for air. Use the paper pad. Enter the orders afterwards.</p></div>
+    <div class="card"><svg class="ico r"><use href="#i-flame"/></svg><h3>Gas smell or fire</h3><p>Gas off at the main valve. Small fire: blanket or extinguisher. Walk guests out. Call 101.</p></div>
+  </div>
+  <div class="sos"><div><b>112</b>Emergency</div><div><b>108</b>Ambulance</div><div><b>101</b>Fire</div><div>Owner: <span class="blank" style="border-color:#FBF5E6"></span></div></div>
+  <p class="lead">More detail for each case is in the <a href="sop.html#wrong">Service playbook</a>.</p>
+</section>
+
+<footer>
+  <p>Companion pages: <a href="sop.html">Service playbook</a> · <a href="stock-routine.html">Stock routine</a> · <a href="stock-plan.html">Stock plan</a> · <a href="opening-checklist.html">Opening checklist</a> · <a href="kds.html">Kitchen screens</a>. Times are targets to test in practice evenings. Licence, tax and food-safety rules change: confirm each with the authority or your accountant.</p>
+</footer>
+</main>
+</body>
+</html>
