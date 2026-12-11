@@ -171,13 +171,13 @@ h2,h3{color:var(--ink)}
   <section class="zone" id="store">
     <h2>2 · Store room</h2>
     <p class="k"><a href="store-room.html">See the store room as images, with real sizes &rarr;</a></p>
-    <p class="k">2.70 × 6.46 m · racks both sides of a 1.46 m aisle · door from the kitchen at the north end · two corner windows on the east wall and a door grille · full sizes and drawing in the equipment plan, section 4</p>
+    <p class="k">2.70 × 6.46 m · racks both sides of a 1.46 m aisle · door from the kitchen at the north end · a delivery door in the east wall (north corner), one window at the south corner and a door grille · full sizes and drawing in the equipment plan, section 4</p>
     <div class="zgrid">
       <div class="fig"><svg id="svgS" role="img" aria-label="Store room layout"></svg></div>
       <div><div class="tw"><table id="tS"></table></div></div>
     </div>
     <div class="call"><b>Laid out for rotation.</b> Every shelf is reached from the aisle, so nothing hides behind anything. Fast-moving stock is nearest the door: oils and sauces, rice and noodles, drinks, vegetable crates. Slow stock is further in: spices and tins, bar dry goods, paper. Spirits and chemicals are locked at the far end. Heavy tins, sacks and cases go on the bottom shelf, bottles and jars above. New stock goes behind or beneath the old (section 7).</div>
-    <div class="call"><b>It has room to spare.</b> The six racks give roughly 6,000 L of shelf space. The dry goods, packaging and ambient vegetables on this list need roughly 400 L at the weekly restock (my estimate), so you can order dry goods fortnightly or monthly for a better price. Heavy things (oil tins, rice sacks, beer cases) are the limit on cash, not on space; only buy a month ahead what keeps a month.</div>
+    <div class="call"><b>It has room to spare.</b> The six racks give roughly 5,400 L of shelf space. The dry goods, packaging and ambient vegetables on this list need roughly 400 L at the weekly restock (my estimate), so you can order dry goods fortnightly or monthly for a better price. Heavy things (oil tins, rice sacks, beer cases) are the limit on cash, not on space; only buy a month ahead what keeps a month.</div>
     <div class="call"><b>The kitchen and bar keep working stock only.</b> The units below hold what is in use for two to three days; refill them from the store at opening. They are not counted as homes on the sheet; the store racks are.</div>
     <div class="tw" style="margin-top:10px"><table id="tW"></table></div>
     <div class="call"><b>Air, pests and heat.</b> Two windows on the east wall, one at each corner, let hot air out and a grille low in the door lets cool air in (fit fly mesh and keep the sun off the stock), so onions and potatoes do not sweat. Keep the door closed to kitchen steam, with a brush strip under it, and look for droppings and damp at every weekly sweep.</div>
@@ -188,7 +188,7 @@ h2,h3{color:var(--ink)}
     <h2>3 · Chillers, freezers and the bar</h2>
     <p class="k">Shelf numbers run from the top (1) to the bottom. Ready-to-eat goes on top, raw chicken on the bottom, so nothing drips onto food that is not cooked again.</p>
     <div class="two" id="coldmaps"></div>
-    <div class="call"><b>Prep surfaces.</b> Raw meat and fish come out of K6 and are prepared only on the K8 worktop (red and blue boards). Vegetables come out of K8 and are prepared only at the K10 bench on the west wall (green board), at the veg wash sink. Prepared vegetables wait in lidded pans on the K33 rail at the back of K8. Dry goods are never opened on either surface.</div>
+    <div class="call"><b>Prep surfaces.</b> Raw meat and fish come out of K6 and are prepared only on the K8 worktop (red and blue boards). Vegetables come out of K8 and are prepared only at the K10 bench on the west wall (green board), at the veg-wash sink K38 beside it. Prepared vegetables wait in lidded pans on the K33 rail at the back of K8. Dry goods are never opened on either surface.</div>
   </section>
 
   <section class="zone" id="restock">
@@ -313,7 +313,7 @@ h2,h3{color:var(--ink)}
       <li>Beer bottle sizes (330 ml), ice-cream tubs (5 L) and coconut-milk packs (1 L) are assumptions. Where each comes from is a choice for your suppliers. Ask each craft brewery for its bottle size and how long the beer stays at its best.</li>
       <li>Cold space is tight by design. K8 holds about 200 L of food; K6 takes overflow on its second shelf. If both are full, order vegetables daily or add a second under-counter chiller. The freezer side holds about 130 L of a 300 L unit.</li>
       <li>The unit sizes assume the re-measured kitchen (4.10 × 4.18 m clear). The U4 base under the pass table (1.15 × 0.45 m) is tight: bring only two days of rice, noodles and flour at a time. Measure the bays on site.</li>
-      <li>The store-room shelf space (about 6,000 L) and the weekly dry-stock need (about 400 L) are rough estimates.</li>
+      <li>The store-room shelf space (about 5,400 L) and the weekly dry-stock need (about 400 L) are rough estimates.</li>
     </ul>
   </section>
 
@@ -624,7 +624,7 @@ const FREQ=['Daily','Twice a week','Weekly'];
  s+='<path class="gap" d="M'+f(0.85)+' -5H'+f(1.75)+'"/>';
  s+='<text class="zt" x="'+f(1.3)+'" y="-14" text-anchor="middle">Door from kitchen 0.90</text>';
  s+=box(0.12,0.15,0.5,1.5,'r1','SR-W1')+box(0.12,1.65,0.5,1.5,'r2','SR-W2')+box(0.12,3.15,0.5,1.5,'r3','SR-W3')+box(0.12,4.75,0.5,1.2,'r1','SR-CHEM');
- s+=box(1.98,0.15,0.6,1.2,'r3','SR-BEV')+box(2.08,1.45,0.5,1.5,'r5','SR-E1',1)+box(2.08,2.95,0.5,1.5,'r4','SR-E2',1)+box(2.08,4.45,0.5,1.5,'r4','SR-E3',1)+box(0.75,5.96,1.2,0.4,'r6','SPIRITS');
+ s+=box(1.98,1.15,0.6,1.2,'r3','SR-BEV')+box(2.08,2.35,0.5,1.2,'r5','SR-E1',1)+box(2.08,3.55,0.5,1.2,'r4','SR-E2',1)+box(2.08,4.75,0.5,1.2,'r4','SR-E3',1)+box(0.75,5.96,1.2,0.4,'r6','SPIRITS');
  s+='<text class="zt" x="'+f(1.35)+'" y="'+f(3.0)+'" text-anchor="middle">aisle 1.46</text>';
  s+=dimH(0.62,2.08,5.5,'1.46');
  const el=document.getElementById('svgS');
@@ -635,16 +635,16 @@ const FREQ=['Daily','Twice a week','Weekly'];
   ['SR-W2','Rack 1.50 × 0.50 × 1.80','Rice, noodles, flour and starches in lidded bins; sugar, salt, nuts, seeds.'],
   ['SR-W3','Rack 1.50 × 0.50 × 1.80','Tins, jars, spices, dried goods.'],
   ['SR-CHEM','Locked cupboard 1.20 × 0.50 × 1.80, on a bund tray','Dish-wash liquid, sanitiser, degreaser, floor cleaner, soap. Low shelf for the heavy cans.'],
-  ['SR-BEV','Pallet stack 1.20 × 0.60 × 1.20','Beer, water, soft drinks, soda, mixers.'],
-  ['SR-E1','Rack 1.50 × 0.50 × 1.80, slatted crates','Onions, potatoes, garlic, ginger in ventilated crates.'],
-  ['SR-E2','Rack 1.50 × 0.50 × 1.80','Tea, coffee, filters, syrups, tinned fruit and chickpeas, brown sugar.'],
-  ['SR-E3','Rack 1.50 × 0.50 × 1.80','Paper, liners, gloves, bin bags, bill rolls, napkins, straws.'],
+  ['SR-BEV','Pallet stack 1.20 × 0.60 × 1.20, beside the delivery door','Beer, water, soft drinks, soda, mixers.'],
+  ['SR-E1','Rack 1.20 × 0.50 × 1.80, slatted crates','Onions, potatoes, garlic, ginger in ventilated crates.'],
+  ['SR-E2','Rack 1.20 × 0.50 × 1.80','Tea, coffee, filters, syrups, tinned fruit and chickpeas, brown sugar.'],
+  ['SR-E3','Rack 1.20 × 0.50 × 1.80','Paper, liners, gloves, bin bags, bill rolls, napkins, straws.'],
   ['SR-SP','Locked cage 1.20 × 0.40 × 1.80','Sealed spare spirits only. The owner holds the key.']
  ].map(r=>'<tr><td class="id">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</tbody>';
  document.getElementById('tW').innerHTML='<thead><tr><th>Working unit</th><th>Size (W × D × H, m)</th><th>Holds (about 2 to 3 days)</th></tr></thead><tbody>'+[
-  ['K22 · U1','Slatted shelves 0.55 × 0.90 × 0.80, under the veg bench K10, west wall','Onions, potatoes, garlic, ginger for two days, beside the veg wash sink.'],
+  ['K22 · U1','Slatted shelves 0.55 × 0.55 × 0.80, under the veg bench K10, west wall','One lidded crate of onions, potatoes, garlic, ginger for the day (the bulk is in SR-E1), beside the veg wash sink K38.'],
   ['K11 · U4','Open steel shelves 0.45 × 1.15 × 0.85, under the pass table','Rice, noodle and flour bins, the oil tin in use, cling film and foil, basket liners, gloves, bin bags in use (two days).'],
-  ['K12','Wall shelves 0.95 × 0.30, two tiers, west wall above K10','Squeeze bottles, spice jars and small sauces in use.'],
+  ['K12','Wall shelf 1.15 × 0.30 at 1.72 m, west wall above the pass table K11','Squeeze bottles, spice jars and small sauces in use.'],
   ['D4a','Wall shelves 1.30 × 0.30, two tiers, over the clean table','Day-use dish-wash liquid, sanitiser and test strips.'],
   ['B4','Back-bar cabinet 0.60 × 0.60 × 0.85','Tea, coffee, filters and straws in use.'],
   ['B8','Lockable cabinet 0.95 × 0.60 × 0.85, in the counter','About a week of sealed spirits.']
