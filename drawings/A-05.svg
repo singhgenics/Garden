@@ -3731,4 +3731,20 @@
 <g fill="rgb(26.669312%, 26.669312%, 26.669312%)" fill-opacity="1">
 <use xlink:href="#glyph-11-30" x="1022.126687" y="814.169453"/>
 </g>
+<g id="rev-p2">
+<rect x="298" y="120" width="70.5" height="130.56" fill="#fff"/><rect x="319" y="242.56" width="49.8" height="429.21" fill="#fff"/>
+<rect x="310.8" y="216.21" width="56.6" height="113.39" fill="#fff" stroke="#000" stroke-width="0.9"/><text x="339.1" y="274.71" font-size="5.2" font-weight="700" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">SR-BEV</text><circle cx="308.2" cy="223.01000000000002" r="7" fill="#fff" stroke="#000" stroke-width="0.9"/>
+<rect x="320.3" y="329.6" width="47.2" height="113.39" fill="#fff" stroke="#000" stroke-width="0.9"/><text x="343.9" y="388.1" font-size="5.2" font-weight="700" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">SR-E1</text><rect x="320.3" y="442.99" width="47.2" height="113.39" fill="#fff" stroke="#000" stroke-width="0.9"/><text x="343.9" y="501.49" font-size="5.2" font-weight="700" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">SR-E2</text><rect x="320.3" y="556.38" width="47.2" height="113.39" fill="#fff" stroke="#000" stroke-width="0.9"/><text x="343.9" y="614.88" font-size="5.2" font-weight="700" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">SR-E3</text>
+<rect x="368.8" y="121.22" width="19.5" height="86.05" fill="#fff"/>
+<line x1="369" y1="121.72" x2="387.8" y2="121.72" stroke="#000" stroke-width="0.7"/><line x1="369" y1="206.77" x2="387.8" y2="206.77" stroke="#000" stroke-width="0.7"/>
+<line x1="387.8" y1="121.72" x2="472.84" y2="121.72" stroke="#000" stroke-width="1"/><path d="M472.84 121.72 A85.04 85.04 0 0 1 387.8 206.77" fill="none" stroke="#000" stroke-width="0.6" stroke-dasharray="3 2"/>
+<text x="393.8" y="215.77" font-size="5.4" font-weight="700" font-family="Helvetica,Arial,sans-serif">SR-DR delivery door 0.90</text>
+<rect x="1048" y="147.0" width="100" height="11" fill="#fff"/><text x="1052.3" y="155.0" font-size="6.6" font-family="Menlo,Consolas,monospace">1.20×0.50×1.80</text>
+<rect x="1048" y="160.2" width="100" height="11" fill="#fff"/><text x="1052.3" y="168.2" font-size="6.6" font-family="Menlo,Consolas,monospace">1.20×0.50×1.80</text>
+<rect x="1048" y="173.4" width="100" height="11" fill="#fff"/><text x="1052.3" y="181.4" font-size="6.6" font-family="Menlo,Consolas,monospace">1.20×0.50×1.80</text>
+<rect x="890" y="133.5" width="150" height="11" fill="#fff"/><text x="892.3" y="141.8" font-size="7.1" font-family="Helvetica,Arial,sans-serif">Beverage pallet, by the door</text>
+<text x="824.5" y="220.1" font-size="7.1" font-weight="700" font-family="Helvetica,Arial,sans-serif">SR-DR</text><text x="892.3" y="220.1" font-size="7.1" font-family="Helvetica,Arial,sans-serif">Delivery door, east wall (assumed)</text><text x="1052.3" y="220.1" font-size="6.6" font-family="Menlo,Consolas,monospace">0.90×0.10×2.05</text><line x1="822" y1="225.5" x2="1160" y2="225.5" stroke="#777" stroke-width="0.7"/>
+<rect x="746" y="744" width="250" height="12.2" fill="#fff"/><text x="747.4" y="753" font-size="7.4" font-family="Helvetica,Arial,sans-serif">Plan: racks both sides of a 1.46 m aisle, east delivery door and one window</text>
+<text x="45" y="48" font-size="6" font-weight="700" font-family="Helvetica,Arial,sans-serif">P2, 11 Dec 2026: delivery door SR-DR added in the east wall (replaces the north-east window); pallet moved beside it; east racks shortened to 1.20 m.</text>
+</g>
 </svg>

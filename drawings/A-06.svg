@@ -5579,4 +5579,12 @@
 <text x="569.4" y="170.8" font-size="7.1" font-family="Helvetica,Arial,sans-serif">Store window ×1 + door louvre + grille ×2</text>
 <text x="546.6" y="331" font-size="7.1" font-weight="700" font-family="Helvetica,Arial,sans-serif">Y11</text><text x="569.4" y="331" font-size="7.1" font-family="Helvetica,Arial,sans-serif">Veg-wash sink K38 waste, 50 mm</text><text x="733.2" y="331" font-size="6.6" font-family="Menlo,Consolas,monospace">0.05×3.00×0.05</text><line x1="545" y1="335.9" x2="805" y2="335.9" stroke="#777" stroke-width="0.7"/>
 </g>
+<g id="rev-p2">
+<polyline points="107.1,492.57 107.1,370.69 154.15,370.69" fill="none" stroke="#1d7a96" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="102.0" y="486.33" width="31.18" height="27.21" fill="#fff" stroke="#000" stroke-width="0.6"/><text x="117.59" y="502.21" font-size="3.6" font-weight="700" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">K38</text>
+<text x="112.77" y="433.05" font-size="4.4" font-weight="700" fill="#1d7a96" transform="rotate(-90 112.77 433.05)" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">Y11 veg-sink waste 50 mm</text>
+<rect x="569" y="163.2" width="164" height="11.6" fill="#fff"/>
+<text x="569.4" y="170.8" font-size="7.1" font-family="Helvetica,Arial,sans-serif">Store window ×1 + door louvre + grille ×2</text>
+<text x="546.6" y="331" font-size="7.1" font-weight="700" font-family="Helvetica,Arial,sans-serif">Y11</text><text x="569.4" y="331" font-size="7.1" font-family="Helvetica,Arial,sans-serif">Veg-wash sink K38 waste, 50 mm</text><text x="733.2" y="331" font-size="6.6" font-family="Menlo,Consolas,monospace">0.05×3.00×0.05</text><line x1="545" y1="335.9" x2="805" y2="335.9" stroke="#777" stroke-width="0.7"/>
+</g>
 </svg>
