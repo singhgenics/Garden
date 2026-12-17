@@ -367,6 +367,31 @@ body[data-order] #toast{display:none}
  .card.mini:not(.open) .card-h b{display:none}
  .card.mini:not(.open) .card-h span{font-size:11px;opacity:1}
 }
+/* tablets: finger-sized targets, and a footnote that can be read over the linen */
+@media (pointer:coarse) and (min-width:761px) and (min-aspect-ratio:1/1){
+ #tabs button{min-height:48px;padding:0 18px;font-size:11px}
+ .full{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font-size:11.5px}
+ .cartbtn{min-height:48px;padding:0 10px 0 20px;font-size:11.5px}
+ .cartbtn b{min-width:30px;height:30px;font-size:13px}
+ .btn{min-height:52px}
+ .arrow,.plus{width:52px;height:52px}
+ .dots button{width:26px;height:52px}
+ .back,.oback{min-height:48px}
+ .qty button{width:44px;height:44px;font-size:18px}
+ .qty span{min-width:26px}
+ .card-h button,.notebtn{min-height:44px}
+ #otable{width:min(34vw,35vh,440px)}
+ .o-left{gap:16px}
+ .card{max-height:calc(100vh - 130px - min(34vw,35vh,440px))}
+}
+@supports (height:100dvh){@media (pointer:coarse) and (min-width:761px) and (min-aspect-ratio:1/1){
+ #otable{width:min(34vw,35dvh,440px)}
+ .card{max-height:calc(100dvh - 130px - min(34vw,35dvh,440px))}
+}}
+@media (pointer:coarse) and (min-width:761px) and (min-aspect-ratio:1/1){
+ .prices span,.prices .vbtn,.ovars button{min-height:48px;display:inline-flex;align-items:center}
+ .note{opacity:1;font-size:11.5px;line-height:1.4;padding:8px 14px;border-radius:12px;background:#14291Ed9;color:var(--cream)}
+}
 </style>
 </head>
 <body data-view="table">
